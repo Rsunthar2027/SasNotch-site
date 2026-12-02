@@ -1,0 +1,9 @@
+{
+  "name": "sasnotch-site-video",
+  "private": true,
+  "description": "Renders the site's videos from HTML scenes. Local only; Vercel never installs this.",
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "24.10.0"
+  }
+}

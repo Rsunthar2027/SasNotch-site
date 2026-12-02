@@ -12,9 +12,10 @@ Everything the site serves is in `public/`:
 |---|---|
 | `index.html` | The page text and the inline SVG art |
 | `css/site.css` | Colours (the tokens at the top), type and layout |
+| `css/island.css` | The island, drawn from SasNotch 1.2.0. The hero demo, the videos and the share image all use it |
 | `js/main.js` | Mac detection, Copy link, menu, video chapters and tour modal, the island demo, parallax |
 | `img/` | Pine ridges, paper grain, the three help illustrations |
-| `videos/` | The tour, install and getting-around videos with their posters |
+| `videos/` | The tour, what's-new, install and getting-around videos with their posters |
 | `fonts/` | Caprasimo and Nunito, self-hosted |
 | `updates/index.html`, `updates.xml` | The update notes page and Atom feed. Both are generated; see below |
 
@@ -28,14 +29,18 @@ To see what iPhone, Windows or Android visitors get, add `?device=iphone` (or `i
 
 The three pictures in the "can't verify the app?" box, `public/img/help-1.svg` to `help-3.svg`, are placeholders. Swap in real screenshots whenever you like. Keep the 320×200 shape, or change the `width` and `height` on their `<img>` tags.
 
-The three videos live in `public/videos/` next to their poster images. To replace one, keep the file name and re-encode it with the helper, which needs only macOS:
+The videos live in `public/videos/` next to their poster images. Three of them (`promo`, `whats-new`, `getting-around`) are rendered from HTML: `tools/video/studio.html` clones the island straight out of `public/index.html`, so the videos always show the same island as the page. To change one, edit its timeline in `tools/video/studio.js`, then render it:
 
 ```sh
-swift tools/videos.swift encode ~/Downloads/new-install.mp4 public/videos/install.mp4 9.5
-swift tools/videos.swift poster public/videos/install.mp4 20 public/videos/install.jpg
+cd tools/video && npm install          # once: puppeteer-core, which drives your installed Chrome
+npx http-server@14.1.1 ../.. -p 8090 -c-1 &   # serve the repo root
+node render.mjs promo --stills 5,12,20 --out /tmp/stills          # check a few frames first
+node render.mjs promo --out /tmp/out --audio soundtrack.m4a       # then the whole thing
 ```
 
-The last number of `encode` is the target size in MB. Chapter buttons are plain `<button class="chapter" data-video="install" data-t="17">` tags in `index.html`, and any link written as `#install-0:17` (or `#promo-…`, `#learn-…`) jumps to that moment and plays. If a video's length or content changes, update its "In this video" text and the `VideoObject` entries at the top of `index.html` too.
+`render.mjs` writes 1920×1080 H.264 at 30 fps. Copy the result into `public/videos/` and make a poster with `swift tools/videos.swift poster public/videos/promo.mp4 5 public/videos/promo.jpg`. The install video was made outside this repo; re-encode a replacement with `swift tools/videos.swift encode IN.mp4 public/videos/install.mp4 9.5`.
+
+Chapter buttons are plain `<button class="chapter" data-video="install" data-t="17">` tags in `index.html`, and any link written as `#install-0:17` (or `#promo-…`, `#new-…`, `#learn-…`) jumps to that moment and plays. If a video's length or content changes, update its "In this video" text and the `VideoObject` entries at the top of `index.html` too.
 
 The share image (`og.png`) and the PNG icons come from `tools/og.html` and `tools/icons.html`. After changing either, run `./tools/make-images.sh` (it needs Google Chrome).
 

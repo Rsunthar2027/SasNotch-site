@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SasNotch video studio</title>
+<!-- Serve the repo root (not public/) and open /tools/video/studio.html?video=promo|whats-new|learn.
+     render.mjs drives it frame by frame. The island is cloned from public/index.html. -->
+<link rel="stylesheet" href="/public/css/island.css">
+<style>
+@font-face { font-family: "Caprasimo"; src: url("/public/fonts/caprasimo-latin.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; src: url("/public/fonts/nunito-latin.woff2") format("woff2"); font-weight: 400 800; }
+* { box-sizing: border-box; }
+/* Every change is computed from the frame time, so nothing may animate on its own. */
+*, *::before, *::after { transition: none !important; animation: none !important; }
+html, body { margin: 0; background: #000; }
+body { width: 1372px; height: 772px; overflow: hidden; }
+.stage { position: relative; width: 1372px; height: 772px; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sprite { position: absolute; width: 0; height: 0; }
+
+/* Desktop: the site's forest at night */
+.desk { position: absolute; inset: 0; background: linear-gradient(#0D1C16 0%, #142C22 40%, #23402F 64%, #2F4E3B 76%, #183026 82%); }
+.desk .moon { position: absolute; top: 92px; right: 168px; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #FFF8E6, #F1DFB3 70%); box-shadow: 0 0 40px 12px rgba(246, 230, 190, .2), 0 0 140px 60px rgba(246, 230, 190, .07); }
+.desk .stars { position: absolute; inset: 0 0 45% 0; opacity: .7; background-image: radial-gradient(1.5px 1.5px at 8% 22%, #F6EDDA 50%, transparent 51%), radial-gradient(1px 1px at 19% 12%, #F6EDDA 50%, transparent 51%), radial-gradient(1.5px 1.5px at 27% 34%, #F6EDDA 50%, transparent 51%), radial-gradient(1px 1px at 41% 16%, #F6EDDA 50%, transparent 51%), radial-gradient(1px 1px at 63% 9%, #F6EDDA 50%, transparent 51%), radial-gradient(1.5px 1.5px at 71% 31%, #F6EDDA 50%, transparent 51%), radial-gradient(1px 1px at 81% 7%, #F6EDDA 50%, transparent 51%), radial-gradient(1.5px 1.5px at 93% 26%, #F6EDDA 50%, transparent 51%), radial-gradient(1px 1px at 55% 40%, #F6EDDA 50%, transparent 51%), radial-gradient(1px 1px at 4% 44%, #F6EDDA 50%, transparent 51%); }
+.desk img { position: absolute; left: 0; width: 100%; object-fit: cover; object-position: 50% 100%; }
+.desk .far { bottom: 9%; height: 34%; }
+.desk .mid { bottom: 2%; height: 31%; }
+.desk .near { bottom: -3%; height: 27%; }
+.desk .mist { position: absolute; left: -25%; width: 150%; height: 18%; bottom: 25%; background: radial-gradient(50% 50% at 50% 50%, rgba(232, 226, 205, .22), rgba(232, 226, 205, 0) 70%); }
+
+/* Menu bar */
+.menubar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 32px; display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: rgba(255, 255, 255, .92); background: rgba(0, 0, 0, .18); }
+.menubar .left { display: flex; gap: 20px; align-items: center; }
+.menubar .left b { font-weight: 700; }
+.menubar .right { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+.menubar svg { width: 16px; height: 16px; }
+.mb-squatch { width: 18px; height: 17px; fill: #fff; }
+.mb-squatch-wrap { padding: 2px 5px; border-radius: 5px; }
+.mb-squatch-wrap.is-on { background: rgba(255, 255, 255, .22); }
+
+/* Island position */
+/* 1.3x the app's size, so the island reads at the size the videos play on the page. */
+.island-slot { position: absolute; z-index: 6; top: 0; left: 50%; transform: translateX(-50%) scale(1.3); transform-origin: 50% 0; }
+.island-slot .isl-toggle, .island-slot .isl-menu { display: none; }
+.island-slot .isl-menu.studio-menu { display: block; top: 86px; right: 8px; transform: none; visibility: visible; }
+.island-slot .isl-pane { visibility: visible !important; }
+
+/* Captions */
+.cap { position: absolute; z-index: 4; left: 0; right: 0; top: 470px; text-align: center; color: #F6EDDA; }
+.cap h1 { margin: 0; font: 400 52px/1.12 "Caprasimo", Georgia, serif; letter-spacing: -.01em; text-shadow: 0 4px 30px rgba(0, 0, 0, .35); }
+.cap p { margin: 12px auto 0; max-width: 42ch; font: 600 21px/1.4 "Nunito", sans-serif; color: #E2D6BC; text-wrap: balance; }
+.cap.left { left: 84px; right: auto; width: 440px; top: 300px; text-align: left; }
+.cap.left p { margin-left: 0; }
+.cap kbd { font: inherit; padding: 0 .25em; border-radius: 6px; background: rgba(246, 237, 218, .14); }
+.cap.title h1 { font-size: 68px; }
+.cap .eyebrow { display: block; margin-bottom: 10px; font: 800 18px "Nunito", sans-serif; color: #A9C77A; }
+
+/* Keys overlay */
+.keys { position: absolute; z-index: 4; top: 404px; left: 50%; display: flex; gap: 10px; transform: translateX(-50%); }
+.keys span { display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 12px; border-radius: 12px; background: #F6EDDA; color: #2A1C12; font: 600 24px -apple-system, sans-serif; box-shadow: 0 4px 0 #C9B48E, 0 12px 20px -8px rgba(0, 0, 0, .5); }
+
+/* Settings window */
+.win { position: absolute; z-index: 3; top: 124px; left: 560px; width: 740px; height: 560px; border-radius: 16px; overflow: hidden; background: #1F2225; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 60px -20px rgba(0, 0, 0, .7); font-size: 12px; color: #ECECEC; }
+.win.centered { left: 316px; }
+.win.low { top: 290px; height: 470px; }
+.win-bar { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+.win-bar i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
+.win-bar i:nth-child(2) { background: #FEBC2E; } .win-bar i:nth-child(3) { background: #28C840; }
+.win-bar b { margin-left: 70px; font-size: 13px; font-weight: 600; }
+.side { position: absolute; top: 44px; left: 8px; bottom: 8px; width: 180px; padding: 8px; border-radius: 10px; background: #25292D; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.search { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 7px; background: rgba(255, 255, 255, .07); color: rgba(255, 255, 255, .45); }
+.search.is-active { box-shadow: 0 0 0 2px #0A84FF; color: #fff; }
+.search svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.side h6 { margin: 12px 0 4px 6px; font-size: 10px; font-weight: 600; color: rgba(255, 255, 255, .4); }
+.side a { display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 8px; border-radius: 6px; color: #ECECEC; text-decoration: none; }
+.side a i { width: 13px; height: 13px; border-radius: 3px; border: 1.5px solid #4C9BFF; }
+.side a.is-sel { background: #1E64D8; }
+.side a.is-sel i { border-color: #fff; }
+.side a.is-hit { background: rgba(10, 132, 255, .25); }
+.pane-body { position: absolute; top: 44px; left: 204px; right: 16px; bottom: 0; padding-top: 10px; }
+.pane-body h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.pane-body .sub { margin: 4px 0 12px; color: rgba(255, 255, 255, .55); font-size: 11.5px; }
+.card { margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: #2A2E33; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.card-h { display: flex; align-items: center; gap: 10px; }
+.card-h b { font-size: 13px; }
+.card-h small { display: block; color: rgba(255, 255, 255, .5); font-size: 10.5px; margin-top: 1px; }
+.card-h .count { margin-left: auto; display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, .6); }
+.card-h .count i { width: 46px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .15); overflow: hidden; }
+.card-h .count i::before { content: ""; display: block; height: 100%; width: var(--v); background: #0A84FF; }
+.row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .06); }
+.row div { flex: 1; }
+.row b { display: block; font-weight: 500; font-size: 12px; }
+.row small { display: block; color: rgba(255, 255, 255, .45); font-size: 10px; }
+.row .lock { width: 9px; height: 11px; border-radius: 2px; background: rgba(255, 255, 255, .45); }
+.tog { position: relative; flex: none; width: 34px; height: 20px; border-radius: 10px; background: rgba(255, 255, 255, .16); }
+.tog::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #E8E8E8; transform: translateX(var(--k, 0px)); }
+.tog.on { background: #0A84FF; --k: 14px; }
+.seg { display: inline-flex; padding: 2px; border-radius: 7px; background: rgba(255, 255, 255, .08); }
+.seg span { padding: 3px 12px; border-radius: 5px; font-size: 12px; }
+.seg span.on { background: #0A84FF; }
+.slider { position: relative; height: 4px; margin: 14px 4px 6px; border-radius: 2px; background: rgba(255, 255, 255, .16); }
+.slider i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: #0A84FF; }
+.slider b { position: absolute; top: -7px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #F2F2F2; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+.btnlike { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 6px; background: rgba(255, 255, 255, .1); font-size: 11.5px; }
+
+/* Menu bar menu */
+.nsmenu { position: absolute; z-index: 7; top: 30px; right: 104px; width: 236px; padding: 5px; border-radius: 10px; background: rgba(40, 44, 50, .9); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 14px 30px -8px rgba(0, 0, 0, .6); font-size: 13px; }
+.nsmenu div { display: flex; justify-content: space-between; padding: 3px 10px 3px 22px; border-radius: 5px; position: relative; }
+.nsmenu div.check::before { content: "✓"; position: absolute; left: 7px; }
+.nsmenu div.hot { background: #0A84FF; }
+.nsmenu span { color: rgba(255, 255, 255, .5); }
+.nsmenu hr { margin: 5px 10px; border: 0; height: 1px; background: rgba(255, 255, 255, .14); }
+
+/* End card */
+.end { position: absolute; z-index: 8; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; color: #F6EDDA; }
+.end .logo { width: 92px; height: 92px; border-radius: 22px; background: #F3E7D3; display: grid; place-items: center; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6); }
+.end .logo svg { width: 64px; height: 62px; fill: #5B3A22; }
+.end h1 { margin: 22px 0 0; font: 400 76px/1 "Caprasimo", serif; }
+.end p { margin: 12px 0 0; font: 600 22px "Nunito", sans-serif; color: #E2D6BC; }
+.end .dl { margin-top: 26px; padding: 14px 28px; border-radius: 999px; border: 2.5px solid #3F2716; background: #E9A23B; color: #2A1C12; font: 800 22px "Nunito", sans-serif; box-shadow: 0 4px 0 #3F2716; }
+.end .url { margin-top: 18px; font: 800 20px "Nunito", sans-serif; color: #F6EDDA; }
+.end .fine { margin-top: 6px; font: 700 15px "Nunito", sans-serif; color: #C9BFA8; }
+
+/* Pointer */
+.cursor { position: absolute; z-index: 20; top: 0; left: 0; width: 22px; height: 32px; transform-origin: 2px 2px; }
+.click-ring { position: absolute; z-index: 19; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2.5px solid rgba(246, 237, 218, .9); opacity: 0; }
+.fade { position: absolute; z-index: 30; inset: 0; background: #000; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="desk"><div class="stars"></div><div class="moon"></div><img class="far" src="/public/img/ridge-far.svg" alt=""><div class="mist"></div><img class="mid" src="/public/img/ridge-mid.svg" alt=""><img class="near" src="/public/img/ridge-near.svg" alt=""></div>
+  <div class="menubar">
+    <div class="left"><svg viewBox="0 0 24 24"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.8-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-4ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span></div>
+    <div class="right">
+      <span class="mb-squatch-wrap" id="mb-squatch"><svg class="mb-squatch" viewBox="100 180 824 790"><path fill-rule="evenodd" d="M110 960C115 810 160 720 250 676C290 656 318 632 338 604C332 590 328 578 322 560C340 570 352 576 362 580C316 470 346 306 492 292L506 258L530 292C678 306 708 470 662 580C672 576 684 570 702 560C696 578 692 590 686 604C706 632 734 656 774 676C864 720 909 810 914 960ZM398 474C440 462 486 470 512 494C538 470 584 462 626 474C644 560 604 654 512 660C420 654 380 560 398 474Z"/></svg></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.3a9.5 9.5 0 0 1 13 0M8.6 15.5a5 5 0 0 1 6.8 0"/><circle cx="12" cy="18.6" r="1" fill="#fff"/></svg>
+      <svg viewBox="0 0 30 16"><rect x="1" y="2" width="24" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/><rect x="3" y="4" width="16" height="8" rx="2" fill="#fff"/><path d="M27 6v4" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Tue 13 Oct&nbsp;&nbsp;9:41</span>
+    </div>
+  </div>
+  <div class="island-slot" id="island-slot"></div>
+  <div id="layer"></div>
+  <svg class="cursor" id="cursor" viewBox="0 0 22 32"><path d="M2 2v23.5l6-5.6 3.8 9 3.6-1.6-3.7-8.8H20Z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <div class="click-ring" id="ring"></div>
+  <div class="fade" id="fade"></div>
+</div>
+<script src="studio.js"></script>
+</body>
+</html>
