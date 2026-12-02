@@ -244,8 +244,8 @@ ${entries.map(releaseHtml).join("\n")}
   <title>What's new in SasNotch</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${SITE}/updates">
-  <meta name="theme-color" content="#13281F">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0A130E">
+  <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SasNotch">
@@ -263,7 +263,7 @@ ${entries.map(releaseHtml).join("\n")}
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="SasNotch updates" href="${SITE}/updates.xml">
   <link rel="preload" href="/fonts/caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/main.js" defer></script>
   <script src="/_vercel/insights/script.js" defer></script>

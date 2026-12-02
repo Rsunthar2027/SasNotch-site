@@ -16,7 +16,7 @@ Everything the site serves is in `public/`:
 | `js/main.js` | Mac detection, Copy link, menu, video chapters and tour modal, the island demo, parallax |
 | `img/` | Pine ridges, paper grain, the three help illustrations |
 | `videos/` | The tour, what's-new, install and getting-around videos with their posters |
-| `fonts/` | Caprasimo and Nunito, self-hosted |
+| `fonts/` | Caprasimo, Instrument Sans and Nunito (Nunito is used only by the video scenes and share image), self-hosted |
 | `updates/index.html`, `updates.xml` | The update notes page and Atom feed. Both are generated; see below |
 
 To preview, run this from the repo folder and open http://localhost:4173:

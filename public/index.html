@@ -6,8 +6,8 @@
   <title>SasNotch: a cozy little island for your Mac's notch</title>
   <meta name="description" content="SasNotch turns the notch on your MacBook into a small island with your calendar, music, timers and more. Free for Mac.">
   <link rel="canonical" href="https://sasnotch.vercel.app/">
-  <meta name="theme-color" content="#13281F">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0A130E">
+  <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SasNotch">
@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="SasNotch updates" href="https://sasnotch.vercel.app/updates.xml">
   <link rel="preload" href="/fonts/caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/island.css">
   <script src="/js/main.js" defer></script>
@@ -140,6 +140,30 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-copy">
+        <h1 id="hero-title">The notch, <span class="nowrap">but cozy.</span></h1>
+        <p class="lede">SasNotch turns the notch on your MacBook into a little glass island for your day, your music and your timers. Free, and simple from the first launch.</p>
+        <div class="get" data-get>
+          <div class="actions">
+            <a class="btn btn-big mac-only" href="https://github.com/Rsunthar2027/SasNotch/releases/latest/download/SasNotch.dmg" data-download>
+              <svg class="btn-icon" aria-hidden="true"><use href="#apple-dl"/></svg>Download for Mac
+            </a>
+            <button class="btn btn-big btn-ghost btn-tour" type="button" data-tour aria-haspopup="dialog">
+              <svg class="btn-icon" aria-hidden="true"><use href="#i-play"/></svg>Watch the 35s tour
+            </button>
+          </div>
+              <p class="fine mac-only">Free · macOS 14+ · <span class="nowrap"><!-- size:download -->23 MB<!-- /size --></span><span class="fine-sep"> · </span><span class="fine-req">Apple Silicon</span></p>
+              <div class="not-mac other-only" role="note">
+                <p class="not-mac-title">SasNotch is for Mac.</p>
+                <p>You're on <span data-device>another device</span> right now. Send yourself the link and open it on your Mac.</p>
+                <div class="not-mac-actions">
+                  <button class="btn btn-big" type="button" data-copy>Copy link</button>
+                  <a class="btn btn-big btn-ghost" data-email href="mailto:?subject=SasNotch%20for%20my%20Mac&amp;body=Download%20SasNotch%20on%20my%20Mac%3A%20https%3A%2F%2Fsasnotch.vercel.app%2F">Email me the link</a>
+                </div>
+                <p class="fine"><a href="https://github.com/Rsunthar2027/SasNotch/releases/latest/download/SasNotch.dmg">On a Mac after all? Download anyway</a></p>
+              </div>
+            </div>
+      </div>
       <div class="laptop">
         <div class="screen">
           <div class="scene" aria-hidden="true">
@@ -171,6 +195,11 @@
             </svg>
           </div>
 
+          <div class="menubar" aria-hidden="true">
+            <span class="mb-apple"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.8-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-4ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg></span>
+            <b>Finder</b><span class="mb-menus"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span></span>
+            <span class="mb-right"><svg class="mb-squatch"><use href="#mark"/></svg><span>Tue 13 Oct&nbsp; 9:41</span></span>
+          </div>
           <div class="notch-wrap">
             <!-- The island, drawn from SasNotch 1.2.0 (css/island.css). The video scenes in tools/video/ clone this element. -->
             <div class="isl" id="island" data-open="false" data-pane="controls">
@@ -340,59 +369,43 @@
               </div>
             </div>
           </div>
-
-          <div class="hero-copy">
-            <h1 id="hero-title">The notch, <span class="nowrap">but cozy.</span></h1>
-            <p class="lede">SasNotch turns the black notch at the top of your MacBook screen into a little island. Point at it to see your day, your music and your timers.</p>
-            <p class="lede-tag">Simple by default. 70+ tools when you want them.</p>
-            <div class="get" data-get>
-              <a class="btn btn-big mac-only" href="https://github.com/Rsunthar2027/SasNotch/releases/latest/download/SasNotch.dmg" data-download>
-                <svg class="btn-icon" aria-hidden="true"><use href="#apple-dl"/></svg>Download for Mac
-              </a>
-              <p class="fine mac-only">Free · macOS 14+ · <span class="nowrap"><!-- size:download -->23 MB<!-- /size --></span><span class="fine-sep"> · </span><span class="fine-req">Apple Silicon</span></p>
-              <div class="not-mac other-only" role="note">
-                <p class="not-mac-title">SasNotch is for Mac.</p>
-                <p>You're on <span data-device>another device</span> right now. Send yourself the link and open it on your Mac.</p>
-                <div class="not-mac-actions">
-                  <button class="btn btn-big" type="button" data-copy>Copy link</button>
-                  <a class="btn btn-big btn-ghost" data-email href="mailto:?subject=SasNotch%20for%20my%20Mac&amp;body=Download%20SasNotch%20on%20my%20Mac%3A%20https%3A%2F%2Fsasnotch.vercel.app%2F">Email me the link</a>
-                </div>
-                <p class="fine"><a href="https://github.com/Rsunthar2027/SasNotch/releases/latest/download/SasNotch.dmg">On a Mac after all? Download anyway</a></p>
-              </div>
-            </div>
-            <button class="btn btn-ghost btn-tour" type="button" data-tour aria-haspopup="dialog">
-              <svg class="btn-icon" aria-hidden="true"><use href="#i-play"/></svg>Watch the 35s tour
-            </button>
-          </div>
         </div>
         <div class="base" aria-hidden="true"></div>
+      </div>
+      <div class="wrap dock-row">
+        <div class="dock" role="group" aria-label="Show a page of the island">
+          <button class="dock-btn" type="button" data-dock="controls" aria-pressed="true"><svg class="dock-ico" aria-hidden="true"><use href="#s-sliders"/></svg><span class="dock-name">Controls</span><kbd>⌥⌘C</kbd></button>
+          <button class="dock-btn" type="button" data-dock="grid" aria-pressed="false"><svg class="dock-ico" aria-hidden="true"><use href="#s-grid"/></svg><span class="dock-name">All tiles</span><kbd>12</kbd></button>
+          <button class="dock-btn" type="button" data-dock="calendar" aria-pressed="false"><svg class="dock-ico" aria-hidden="true"><use href="#s-cal"/></svg><span class="dock-name">Calendar</span><kbd>⌥⌘A</kbd></button>
+          <button class="dock-btn" type="button" data-dock="timer" aria-pressed="false"><svg class="dock-ico" aria-hidden="true"><use href="#s-timer"/></svg><span class="dock-name">Timer</span><kbd>⌥⌘R</kbd></button>
+          <button class="dock-btn" type="button" data-dock="music" aria-pressed="false"><svg class="dock-ico" aria-hidden="true"><use href="#s-note"/></svg><span class="dock-name">Now Playing</span><kbd>⌥⌘M</kbd></button>
+          <button class="dock-btn" type="button" data-dock="system" aria-pressed="false"><svg class="dock-ico" aria-hidden="true"><use href="#s-gauge"/></svg><span class="dock-name">System</span><kbd>⌥⌘I</kbd></button>
+        </div>
+        <p class="dock-caption" aria-live="polite" data-dock-caption><b>Everything, one hover away.</b> Music, volume, brightness, Keep Awake and Focus in one glass panel.</p>
       </div>
     </section>
 
     <section class="section section-videos" id="videos" aria-labelledby="videos-title">
       <div class="wrap">
-        <h2 id="videos-title">See it in action</h2>
-        <p class="section-lede">Thirty-five seconds of SasNotch 1.2 at work. It has music, but no talking.</p>
+        <div class="head">
+          <h2 id="videos-title">See it in action</h2>
+          <p class="section-lede">Thirty-five seconds of SasNotch 1.2 at work. It has music, but no talking.</p>
+        </div>
         <div class="video-frame video-frame-big">
           <video id="promo-video" controls playsinline preload="none" data-poster="/videos/promo.jpg" width="1920" height="1080" aria-label="SasNotch tour, 35 seconds, music only" aria-describedby="promo-notes">
             <source src="/videos/promo.mp4" type="video/mp4">
           </video>
         </div>
-        <div class="video-notes" id="promo-notes">
+        <div class="sr-only" id="promo-notes">
           <h3>In this video</h3>
           <p>It asks which app you'd pack for the woods, then opens the island: the glass panel with your music and controls, the grid of twelve tiles, today's events and reminders, a timer started from a preset, and the notice that tells you to unplug. It ends on the Features page and the free download.</p>
         </div>
       </div>
     </section>
 
-    <div class="trail" aria-hidden="true">
-      <svg viewBox="0 0 600 60"><use href="#foot" x="20" y="28" width="38" height="23" class="f1"/><use href="#foot-r" x="120" y="8" width="38" height="23" class="f2"/><use href="#foot" x="220" y="28" width="38" height="23" class="f3"/><use href="#foot-r" x="320" y="8" width="38" height="23" class="f4"/><use href="#foot" x="420" y="28" width="38" height="23" class="f5"/><use href="#foot-r" x="520" y="8" width="38" height="23" class="f6"/></svg>
-    </div>
-
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="wrap">
-        <h2 id="features-title">What it does</h2>
-        <p class="section-lede">It stays tucked into the notch until you need it. Sasquatches are good at that.</p>
+        <h2 class="statement" id="features-title">It stays tucked into the notch until you need it. <span>Sasquatches are good at that. Here's what it does once you point at it.</span></h2>
         <div class="groups">
           <section class="group" aria-labelledby="g-island">
             <h3 id="g-island">In the island</h3>
@@ -446,8 +459,10 @@
 
     <section class="section section-new" id="new" aria-labelledby="new-title">
       <div class="wrap">
-        <h2 id="new-title">New in 1.2</h2>
-        <p class="section-lede">Out since 4 November. Already on an older version? <span class="nowrap">Right-click</span> the sasquatch in the menu bar and choose <b class="nowrap">Check for updates…</b></p>
+        <div class="head">
+          <h2 id="new-title">New in 1.2</h2>
+          <p class="section-lede">Out since 4 November. Already on an older version? <span class="nowrap">Right-click</span> the sasquatch in the menu bar and choose <b class="nowrap">Check for updates…</b></p>
+        </div>
         <div class="video-block">
           <div class="video-frame">
             <video id="new-video" controls playsinline preload="none" data-poster="/videos/whats-new.jpg" width="1920" height="1080" aria-label="What's new in SasNotch 1.2, 32 seconds, music only" aria-describedby="new-notes">
@@ -495,8 +510,10 @@
 
     <section class="section section-install" id="install" aria-labelledby="install-title">
       <div class="wrap">
-        <h2 id="install-title">How to install</h2>
-        <p class="section-lede">It takes about a minute. Watch it once, or follow the steps below.</p>
+        <div class="head">
+          <h2 id="install-title">How to install</h2>
+          <p class="section-lede">It takes about a minute. Watch it once, or follow the steps below.</p>
+        </div>
         <div class="video-block">
           <h3 class="video-title">Watch: install in 45 seconds</h3>
           <div class="video-frame">
@@ -511,7 +528,7 @@
             <button class="chapter" type="button" data-video="install" data-t="23"><time>0:23</time> Open Anyway</button>
             <button class="chapter" type="button" data-video="install" data-t="35"><time>0:35</time> Click Allow</button>
           </div>
-          <div class="video-notes" id="install-notes">
+          <div class="sr-only" id="install-notes">
             <h3>In this video</h3>
             <p>Five steps, shown on a Mac screen. Download SasNotch from this site. Drag it into the Applications folder. When your Mac warns you, click Done. Open System Settings, go to Privacy &amp; Security and click Open Anyway. Then click Allow for each permission you want on the welcome screen.</p>
           </div>
@@ -575,8 +592,10 @@
     <section class="section" id="help" aria-labelledby="help-title">
       <div class="wrap">
         <div class="helpbox">
-          <h2 id="help-title">Mac says it can't verify the app?</h2>
-          <p class="section-lede">That's normal the first time. Apple charges developers a yearly fee to pre-check their apps, and SasNotch is a free project that skips it. You only need to tell your Mac it's okay once.</p>
+          <div class="head">
+            <h2 id="help-title">Mac says it can't verify the app?</h2>
+            <p class="section-lede">That's normal the first time. Apple charges developers a yearly fee to pre-check their apps, and SasNotch is a free project that skips it. You only need to tell your Mac it's okay once.</p>
+          </div>
           <p class="help-watch"><a class="btn btn-big" href="#install-0:17" data-jump><svg class="btn-icon" aria-hidden="true"><use href="#i-play"/></svg>Watch this step (0:17)</a></p>
           <ol class="help-steps" role="list">
             <li>
@@ -606,8 +625,10 @@
 
     <section class="section section-learn" id="learn" aria-labelledby="learn-title">
       <div class="wrap">
-        <h2 id="learn-title">Learn SasNotch in 1 minute</h2>
-        <p class="section-lede">Four things to know: the island, its tiles, the menu bar and Settings.</p>
+        <div class="head">
+          <h2 id="learn-title">Learn SasNotch in 1 minute</h2>
+          <p class="section-lede">Four things to know: the island, its tiles, the menu bar and Settings.</p>
+        </div>
         <div class="video-block">
           <div class="video-frame">
             <video id="learn-video" controls playsinline preload="none" data-poster="/videos/getting-around.jpg" width="1920" height="1080" aria-label="Getting around SasNotch, 56 seconds, music only" aria-describedby="learn-notes">
@@ -620,7 +641,7 @@
             <button class="chapter" type="button" data-video="learn" data-t="27"><time>0:27</time> Menu bar</button>
             <button class="chapter" type="button" data-video="learn" data-t="34"><time>0:34</time> Settings</button>
           </div>
-          <div class="video-notes" id="learn-notes">
+          <div class="sr-only" id="learn-notes">
             <h3>In this video</h3>
             <p>Point at the notch and the island opens. Click to keep it open, and press Esc to close it. The grid button shows every tile with its ⌥⌘ shortcut, and the round buttons around the island are shortcuts you can change. Right-click the sasquatch in the menu bar for quick controls. In Settings, search for any option, turn tools on or off on the Features page, and arrange the island's buttons on the Dynamic Island page.</p>
           </div>

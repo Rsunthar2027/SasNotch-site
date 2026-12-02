@@ -424,54 +424,47 @@
     setInert(true);
     paintTimer();
 
-    // Say hello on load: open on the controls, show the timer, then tuck back in.
-    var later = function (fn, ms) { tourTimers.push(setTimeout(fn, ms)); };
-    later(function () {
-      open("controls");
-      if (reduceMotion.matches) { later(function () { closeSoon(0); }, 6000); return; }
-      later(function () { showPane("timer"); }, 2600);
-      later(function () { showPane("controls"); closeSoon(0); }, 5400);
-    }, 700);
-  }
-
-  /* ---------- Gentle parallax in the hero ---------- */
-
-  var layers = document.querySelectorAll(".scene [data-depth]");
-  var hero = document.querySelector(".hero");
-  var ticking = false;
-
-  var paint = function () {
-    ticking = false;
-    var y = window.scrollY;
-    if (y > hero.offsetHeight) return;
-    layers.forEach(function (layer) {
-      layer.style.transform = "translate3d(0," + (y * parseFloat(layer.dataset.depth)).toFixed(1) + "px,0)";
-    });
-  };
-  var onScroll = function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(paint); }
-  };
-  var setParallax = function () {
-    if (reduceMotion.matches || !hero) {
-      window.removeEventListener("scroll", onScroll);
-      layers.forEach(function (layer) { layer.style.transform = ""; });
-    } else {
-      window.addEventListener("scroll", onScroll, { passive: true });
-      paint();
-    }
-  };
-  setParallax();
-  if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", setParallax);
-
-  /* ---------- Footprints walk in when they scroll into view ---------- */
-
-  var trail = document.querySelector(".trail");
-  if (trail && "IntersectionObserver" in window) {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { trail.classList.add("is-visible"); seen.disconnect(); }
+    // The dock under the Mac picks the island's page, and follows it when a tile or button changes it.
+    var CAPTIONS = {
+      controls: ["Everything, one hover away.", "Music, volume, brightness, Keep Awake and Focus in one glass panel."],
+      grid: ["Twelve tiles to start.", "Each one opens with its own ⌥⌘ shortcut, or from the round buttons around the island."],
+      calendar: ["Your day at a glance.", "The month, the next seven days, and reminders you can tick off right there."],
+      timer: ["Timers with presets.", "Focus, Break and Deep Work are one click away. Add up to 12 of your own."],
+      music: ["What's playing, right there.", "Skip, pause and see how long is left without leaving what you're doing."],
+      system: ["Your Mac, at a glance.", "CPU, memory, battery, network and power, live in the notch."]
+    };
+    var dockButtons = document.querySelectorAll("[data-dock]");
+    var caption = document.querySelector("[data-dock-caption]");
+    var syncDock = function (name) {
+      dockButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.dock === name)); });
+      var text = CAPTIONS[name];
+      if (text && caption) caption.innerHTML = "<b>" + text[0] + "</b> " + text[1];
+    };
+    var baseShow = showPane;
+    showPane = function (name) { baseShow(name); syncDock(name); };
+    // Arrow keys move along the dock, like a toolbar.
+    var dockList = Array.prototype.slice.call(dockButtons);
+    dockList.forEach(function (b, i) {
+      b.addEventListener("keydown", function (event) {
+        var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        var next = dockList[(i + step + dockList.length) % dockList.length];
+        next.focus();
+        next.click();
       });
-    }, { threshold: 0.6 });
-    seen.observe(trail);
+    });
+    dockButtons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        stopTour();
+        pinned = true;
+        if (!isOpen()) open(b.dataset.dock); else showPane(b.dataset.dock);
+      });
+    });
+
+    // The island is the product shot: it opens as the page arrives and stays open.
+    var later = function (fn, ms) { tourTimers.push(setTimeout(fn, ms)); };
+    later(function () { pinned = true; open("controls"); }, reduceMotion.matches ? 0 : 650);
   }
+
 })();
