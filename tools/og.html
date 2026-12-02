@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <title>SasNotch OG image</title>
+<link rel="stylesheet" href="/public/css/island.css">
 <style>
   @font-face { font-family: "Caprasimo"; src: url("/public/fonts/caprasimo-latin.woff2") format("woff2"); }
   @font-face { font-family: "Nunito"; src: url("/public/fonts/nunito-latin.woff2") format("woff2"); font-weight: 400 800; }
@@ -15,23 +16,15 @@
     font-family: "Nunito", sans-serif; color: #F6EDDA;
   }
   .bezel { position: absolute; inset: 0 0 auto 0; height: 14px; background: #0B0B0A; }
-  .island {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-    width: 420px; height: 112px; background: #050505; border-radius: 0 0 34px 34px;
-    display: flex; align-items: center; gap: 22px; padding: 18px 34px 10px; box-sizing: border-box;
-  }
-  .island::before, .island::after { content: ""; position: absolute; top: 0; width: 14px; height: 14px; }
-  .island::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 13.5px, #050505 14px); }
-  .island::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 13.5px, #050505 14px); }
-  .date { display: flex; flex-direction: column; align-items: center; }
-  .date b { color: #E9A23B; font-size: 15px; letter-spacing: .12em; }
-  .date strong { font-family: "Caprasimo"; font-weight: 400; font-size: 46px; line-height: 1; }
-  .rows { border-left: 1px solid rgba(244,239,230,.15); padding-left: 20px; font-size: 18px; line-height: 1.5; }
-  .rows em { font-style: normal; font-weight: 800; color: #A9C77A; margin-right: 12px; }
+  .island-wrap { position: absolute; top: 14px; left: 50%; transform: translateX(-50%) scale(1.25); transform-origin: 50% 0; }
+  .island-wrap::before, .island-wrap::after { content: ""; position: absolute; top: 0; width: 12px; height: 12px; }
+  .island-wrap::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 11.5px, #0B0B0A 12px); }
+  .island-wrap::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 11.5px, #0B0B0A 12px); }
+  .isl .isl-pane[data-name="timer"] { opacity: 1; visibility: visible; }
   .moon { position: absolute; top: 96px; right: 120px; width: 84px; height: 84px; border-radius: 50%;
     background: radial-gradient(circle at 38% 36%, #FFF8E6, #F1DFB3 70%);
     box-shadow: 0 0 44px 14px rgba(246,230,190,.24), 0 0 150px 60px rgba(246,230,190,.08); }
-  .copy { position: absolute; left: 0; right: 0; top: 178px; text-align: center; }
+  .copy { position: absolute; left: 0; right: 0; top: 182px; text-align: center; }
   h1 { margin: 0; font-family: "Caprasimo"; font-weight: 400; font-size: 132px; line-height: 1; text-shadow: 0 6px 30px rgba(0,0,0,.4); }
   p { margin: 18px 0 0; font-size: 36px; font-weight: 700; color: #E2D6BC; }
   .pill { display: inline-block; margin-top: 26px; padding: 12px 28px; border-radius: 999px; background: #E9A23B;
@@ -60,9 +53,22 @@
     <path fill="#183026" d="M0 440c60-14 130-20 200-16s140 14 200 8v88H0Z"/>
   </svg>
   <div class="bezel"></div>
-  <div class="island">
-    <div class="date"><b>TUE</b><strong>14</strong></div>
-    <div class="rows"><div><em>9:30</em>Coffee with Mo</div><div><em>1:00</em>Team walk</div></div>
+  <svg width="0" height="0" style="position:absolute"><symbol id="s-chev-d" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol></svg>
+  <div class="island-wrap">
+    <div class="isl" data-open="true" data-pane="timer">
+      <div class="isl-panel">
+        <div class="isl-cam"></div>
+        <div class="isl-pane" data-name="timer">
+          <div class="isl-head"><span class="isl-head-title">Timer <svg class="isl-ico"><use href="#s-chev-d"/></svg></span><span class="isl-head-end"><span class="isl-timer-start">Start</span></span></div>
+          <div class="isl-ruler">
+            <div class="isl-ruler-nums"><span class="at-0">1</span><span class="at-21">5</span><span class="at-47">10</span><span class="at-73">15</span><span class="at-100">20</span></div>
+            <div class="isl-ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            <span class="isl-ruler-mark at-100"></span>
+          </div>
+          <div class="isl-clock"><strong>25:00</strong><span class="isl-presets-btn">Presets <svg class="isl-ico"><use href="#s-chev-d"/></svg></span></div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="copy">
     <h1>SasNotch</h1>
