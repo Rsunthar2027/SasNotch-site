@@ -13,7 +13,8 @@ Everything the site serves is in `public/`:
 | `index.html` | The page text and the inline SVG art |
 | `css/site.css` | Colours (the tokens at the top), type and layout |
 | `css/island.css` | The island, drawn from SasNotch 1.2.0. The hero demo, the videos and the share image all use it |
-| `js/main.js` | Mac detection, Copy link, menu, video chapters and tour modal, the island demo, parallax |
+| `js/main.js` | Mac detection, Copy link, menu, video chapters and tour modal, the island demo and its dock, the file drop, the menu bar clock |
+| `js/motion.js` | The motion layer: the scrolling feature tour, the glass and wallpaper switches, the headline, pointer depth, dock magnification, the statement light-up and the tool ticker. Everything rests under reduced motion |
 | `img/` | Pine ridges, paper grain, the three help illustrations |
 | `videos/` | The tour, what's-new, install and getting-around videos with their posters |
 | `fonts/` | Caprasimo, Instrument Sans and Nunito (Nunito is used only by the video scenes and share image), self-hosted |

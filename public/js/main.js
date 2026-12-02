@@ -254,6 +254,20 @@
     });
   }
 
+  /* ---------- The menu bar clock shows the visitor's own time ---------- */
+
+  var clocks = document.querySelectorAll("[data-clock]");
+  if (clocks.length) {
+    var tickClock = function () {
+      var now = new Date();
+      var day = now.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+      var time = now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+      clocks.forEach(function (el) { el.textContent = day.replace(/,/g, "") + "  " + time; });
+    };
+    tickClock();
+    setInterval(tickClock, 30000);
+  }
+
   /* ---------- The island demo ---------- */
   // Mirrors SasNotch 1.2.0: hover opens it, a click keeps it open, Esc closes it.
   // The grid button and the tiles switch pages; the timer's Presets menu works.
@@ -431,7 +445,8 @@
       calendar: ["Your day at a glance.", "The month, the next seven days, and reminders you can tick off right there."],
       timer: ["Timers with presets.", "Focus, Break and Deep Work are one click away. Add up to 12 of your own."],
       music: ["What's playing, right there.", "Skip, pause and see how long is left without leaving what you're doing."],
-      system: ["Your Mac, at a glance.", "CPU, memory, battery, network and power, live in the notch."]
+      system: ["Your Mac, at a glance.", "CPU, memory, battery, network and power, live in the notch."],
+      files: ["Files, parked in the notch.", "Drag one here from your desktop. It stays on your computer: this page never uploads it."]
     };
     var dockButtons = document.querySelectorAll("[data-dock]");
     var caption = document.querySelector("[data-dock-caption]");
@@ -460,6 +475,55 @@
         pinned = true;
         if (!isOpen()) open(b.dataset.dock); else showPane(b.dataset.dock);
       });
+    });
+
+    // Drop a file on the notch: it lands on the shelf, like the app's. Nothing is uploaded or kept.
+    var shelf = island.querySelector("[data-isl-shelf]");
+    var shelfEmpty = island.querySelector("[data-isl-shelf-empty]");
+    var screenArea = island.closest(".screen");
+    var dragDepth = 0;
+    var hasFiles = function (event) {
+      return event.dataTransfer && Array.prototype.indexOf.call(event.dataTransfer.types || [], "Files") >= 0;
+    };
+    var sizeText = function (bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1048576) return Math.round(bytes / 1024) + " KB";
+      return (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0) + " MB";
+    };
+    var addFile = function (file) {
+      var item = document.createElement("div");
+      item.className = "isl-file";
+      var ext = document.createElement("span");
+      ext.className = "isl-file-ext";
+      var dot = file.name.lastIndexOf(".");
+      ext.textContent = dot > 0 ? file.name.slice(dot + 1, dot + 5) : "file";
+      var name = document.createElement("b");
+      name.textContent = file.name;
+      var size = document.createElement("small");
+      size.textContent = sizeText(file.size);
+      item.appendChild(ext); item.appendChild(name); item.appendChild(size);
+      if (shelfEmpty && shelfEmpty.parentNode) shelfEmpty.remove();
+      shelf.insertBefore(item, shelf.firstChild);
+      while (shelf.children.length > 4) shelf.removeChild(shelf.lastChild);
+    };
+    window.addEventListener("dragenter", function (event) {
+      if (!hasFiles(event)) return;
+      dragDepth += 1;
+      if (dragDepth === 1) { stopTour(); pinned = true; island.classList.add("is-dragging"); if (!isOpen()) open("files"); else showPane("files"); }
+    });
+    window.addEventListener("dragleave", function (event) {
+      if (!hasFiles(event)) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (!dragDepth) island.classList.remove("is-dragging");
+    });
+    window.addEventListener("dragover", function (event) { if (hasFiles(event)) event.preventDefault(); });
+    window.addEventListener("drop", function (event) {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      dragDepth = 0;
+      island.classList.remove("is-dragging");
+      if (!screenArea || !screenArea.contains(event.target)) return;
+      Array.prototype.slice.call(event.dataTransfer.files, 0, 4).forEach(addFile);
     });
 
     // The island is the product shot: it opens as the page arrives and stays open.

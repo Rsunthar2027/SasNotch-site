@@ -436,7 +436,7 @@ html.is-other .btn-tour { margin-top: 18px; }
   letter-spacing: -.022em;
   color: var(--cream);
 }
-.statement span { color: var(--dim); }
+.statement > span:not(.w) { color: var(--dim); }
 .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; align-items: start; }
 .group h3 { padding-bottom: 16px; border-bottom: 1px solid var(--line-2); font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; }
 .feats { list-style: none; margin: 0; padding: 0; }
@@ -717,3 +717,126 @@ html.is-other .btn-tour { margin-top: 18px; }
 }
 @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
 .section-updates h1 + p { margin-top: 16px; max-width: 52ch; color: var(--muted); }
+
+/* ---------- The tour: chapters on the left, the Mac stays put on the right ---------- */
+.tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 64px; margin-bottom: clamp(72px, 9vw, 120px); }
+.tour-step { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; max-width: 30em; color: var(--dim); }
+.tour-step h3, .tour-step p { transition: color .4s ease; }
+.tour-step.is-active h3 { color: var(--cream); }
+.tour-step.is-active p { color: var(--muted); }
+.tour-step h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 14px; }
+.tour-step p { color: var(--dim); font-size: 1.125rem; }
+.tour-stage { position: sticky; top: calc(50vh - var(--stage-h, 380px) / 2 + 30px); align-self: start; height: var(--stage-h, 380px); }
+.tour-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border: 10px solid #050505;
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 80px -30px rgba(0, 0, 0, .8);
+  transition: background-color .6s ease;
+}
+.tour-sky { position: absolute; inset: 0; z-index: -1; transition: opacity .6s ease; }
+.tour-screen .layer { z-index: -1; }
+.wp-forest { background: linear-gradient(#0D1C16 0%, #142C22 40%, #23402F 66%, #2F4E3B 78%); }
+.wp-dusk { background: linear-gradient(#2A1B16 0%, #7A3E24 34%, #D9793A 62%, #F2B457 80%); }
+.wp-snow { background: linear-gradient(#B9CCD8 0%, #DCE6EC 45%, #F4F7F8 75%); }
+.tour-notch { top: 0; }
+.tour-notch .isl { transform: scale(.9); }
+.isl.no-orbits .isl-orbit { opacity: 0 !important; }
+.tour-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
+.seg { display: inline-flex; padding: 4px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); }
+.seg button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 500 .92rem var(--font-body); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.seg button:hover { color: var(--cream); }
+.seg button[aria-pressed="true"] { background: var(--cream); color: var(--ground); }
+.swatches { display: flex; gap: 8px; }
+.swatch { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); transition: transform .15s ease; }
+.swatch:hover { transform: translateY(-2px); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--cream); }
+.swatch-forest { background: linear-gradient(#142C22, #2F4E3B); }
+.swatch-dusk { background: linear-gradient(#7A3E24, #F2B457); }
+.swatch-snow { background: linear-gradient(#B9CCD8, #F4F7F8); }
+.groups-around { grid-template-columns: 1fr; }
+.groups-around .feats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+.groups-around .feats li { border-bottom: 0; }
+@media (max-width: 960px) {
+  .groups-around .feats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .tour { grid-template-columns: 1fr; gap: 0; }
+  .tour-stage { --stage-h: 250px; position: sticky; top: 68px; order: -1; z-index: 2; margin: 0 -8px; }
+  .tour-step { min-height: 64vh; justify-content: flex-end; padding-bottom: 12vh; }
+  .tour-notch .isl { transform: scale(.66); }
+  .tour-screen .isl-orbit-left, .tour-screen .isl-orbit-right { display: none; }
+}
+@media (max-width: 560px) {
+  .groups-around .feats { grid-template-columns: 1fr; }
+}
+
+/* ---------- The ticker ---------- */
+.ticker-band { padding: clamp(64px, 8vw, 104px) 0 clamp(48px, 6vw, 72px); border-top: 1px solid var(--line); overflow: hidden; }
+.ticker { display: grid; gap: 8px; }
+.ticker-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker-track { display: flex; width: max-content; }
+.ticker-list { display: flex; margin: 0; padding: 0; list-style: none; }
+.ticker-list li { padding: 0 .5em; font-family: var(--font-display); font-size: clamp(2rem, 4.6vw, 3.8rem); line-height: 1.25; color: var(--cream); white-space: nowrap; }
+.ticker-list li::after { content: "·"; margin-left: 1em; color: var(--amber); }
+.ticker-row-rev .ticker-list li { color: var(--dim); }
+.ticker-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; color: var(--muted); }
+.ticker-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px var(--line-2); font: 500 .92rem var(--font-body); cursor: pointer; }
+.ticker-toggle:hover { background: rgba(242, 234, 219, .06); }
+.ticker-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+.ticker-toggle[aria-pressed="true"] svg rect:last-child { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track { animation: ticker 70s linear infinite; }
+  .ticker-row-rev .ticker-track { animation-direction: reverse; animation-duration: 80s; }
+  .ticker:hover .ticker-track, .ticker.is-paused .ticker-track { animation-play-state: paused; }
+}
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* ---------- Words ---------- */
+.w { display: inline-block; }
+.hero h1.is-split .w { overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: top; }
+.hero h1.is-split .w-i { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > h1.is-split { animation: none; }
+  .hero h1.is-split .w-i { animation: word-rise .95s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+}
+@keyframes word-rise { from { transform: translateY(105%) rotate(4deg); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The statement's words light up, one after another, as it crosses the screen. */
+    .statement.is-lit { view-timeline-name: --statement; }
+    .statement.is-lit > .w .w-i { animation: light linear both; animation-timeline: --statement; }
+    /* Section titles rise into place as they arrive. */
+    .head h2, #faq h2, #latest-update h2, .cta h2, .setup-title, .group h3 {
+      animation: title-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    /* The Mac in the hero: the lid finishes opening as you scroll down to it. */
+    .hero .laptop { perspective: 2200px; }
+    .hero .screen { transform-origin: 50% 100%; animation: lid linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    /* The closing forest rises up to meet you. */
+    .cta-ridge { animation: ridge-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    .cta-ridge-back { animation-name: ridge-rise-back; }
+  }
+}
+@keyframes light { from { color: var(--dim); } }
+@keyframes title-rise { from { opacity: 0; transform: translateY(36px); } }
+@keyframes lid { from { transform: rotateX(-26deg) scale(.94); } }
+@keyframes ridge-rise { from { transform: translateY(40%); } }
+@keyframes ridge-rise-back { from { transform: translateY(60%); } }
+
+/* ---------- The dock magnifies on a Mac with a mouse ---------- */
+.dock.is-magnifying .dock-ico { transition: transform .12s ease-out; will-change: transform; }
+.dock.is-magnifying { overflow: visible; }
+.tour-screen .isl-orbit-left, .tour-screen .isl-orbit-right { display: none; }
+.tour-screen .mb-right [data-clock] { display: none; }
+.tour-screen::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 8%; background: #183026; }
+.dock-hint { margin-top: 18px; font-size: .9rem; color: var(--dim); }
+@media (hover: none), (pointer: coarse) {
+  .dock-hint { display: none; }
+}

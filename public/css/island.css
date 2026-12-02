@@ -453,3 +453,45 @@ button.isl-tile:hover, .isl-tile.is-hot { background: rgba(255, 255, 255, .2); }
 .isl .v-13 { --v: 13%; } .isl .v-17 { --v: 17%; } .isl .v-42 { --v: 42%; } .isl .v-52 { --v: 52%; }
 .isl .v-62 { --v: 62%; } .isl .v-64 { --v: 64%; } .isl .v-80 { --v: 80%; } .isl .p-33 { --p: 33%; }
 .isl .at-0 { left: 0; } .isl .at-21 { left: 21%; } .isl .at-47 { left: 47.4%; } .isl .at-73 { left: 73.7%; } .isl .at-100 { left: 100%; }
+
+/* Files: the shelf. On the site, files dropped on the notch land here and never leave the visitor's computer. */
+.isl[data-open="true"][data-pane="files"] { --isl-w: 406px; --isl-h: 150px; --isl-r: 26px; }
+.isl[data-open="true"][data-pane="files"] .isl-pane[data-name="files"] { opacity: 1; visibility: visible; transition: opacity .25s ease .12s, visibility 0s; }
+.isl-shelf { position: absolute; top: 34px; left: 12px; right: 12px; bottom: 14px; display: flex; gap: 8px; overflow: hidden; }
+.isl-shelf-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(255, 255, 255, .28);
+  color: var(--isl-ink-2);
+  font-size: 11.5px;
+  text-align: center;
+}
+.isl-shelf-empty .isl-ico { width: 22px; height: 22px; }
+.isl.is-dragging .isl-shelf-empty { border-color: #fff; background: rgba(255, 255, 255, .1); color: #fff; }
+.isl-file {
+  flex: none;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+  text-align: center;
+}
+.isl-file-ext { display: grid; place-items: center; width: 34px; height: 40px; border-radius: 5px; background: rgba(255, 255, 255, .9); color: #1E2A22; font: 700 8.5px/1 -apple-system, sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+.isl-file b { width: 100%; font-weight: 600; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isl-file small { font-size: 9px; color: var(--isl-ink-2); }
+
+/* Glass styles from Settings › General: Light is the default above. */
+.isl.glass-regular[data-open="true"] .isl-panel { background: rgba(24, 27, 29, .66); }
+.isl.glass-clear[data-open="true"] .isl-panel { background: rgba(255, 255, 255, .02); -webkit-backdrop-filter: blur(3px) saturate(1.3); backdrop-filter: blur(3px) saturate(1.3); }
+.isl.glass-clear .isl-orbit .isl-round { background: rgba(255, 255, 255, .03); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.isl.glass-regular .isl-orbit .isl-round { background: rgba(24, 27, 29, .66); }
+.isl-files-note { font-size: 10px; font-weight: 500; color: var(--isl-ink-2); }
