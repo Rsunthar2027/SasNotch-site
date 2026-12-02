@@ -17,12 +17,12 @@
   <meta property="og:image" content="https://sasnotch.vercel.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A sasquatch peeking from behind a pine tree under a MacBook notch, with the words SasNotch, a cozy little island for your Mac's notch.">
+  <meta property="og:image:alt" content="A glass island with a 25-minute timer under a MacBook notch, a sasquatch peeking from behind a pine tree, and the words SasNotch, a cozy little island for your Mac's notch.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SasNotch: a cozy little island for your Mac's notch">
   <meta name="twitter:description" content="Your calendar, music, timers and more, tucked into the notch. Free for Mac.">
   <meta name="twitter:image" content="https://sasnotch.vercel.app/og.png">
-  <meta name="twitter:image:alt" content="A sasquatch peeking from behind a pine tree under a MacBook notch.">
+  <meta name="twitter:image:alt" content="A glass island with a timer under a MacBook notch, and a sasquatch peeking from behind a pine tree.">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -31,15 +31,17 @@
   <link rel="preload" href="/fonts/caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/island.css">
   <script src="/js/main.js" defer></script>
   <!-- Vercel Web Analytics: cookie-free page view counts, served from this site. -->
   <script src="/_vercel/insights/script.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"SoftwareApplication","name":"SasNotch","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/Rsunthar2027/SasNotch/releases/latest/download/SasNotch.dmg","url":"https://sasnotch.vercel.app/","license":"https://www.gnu.org/licenses/gpl-3.0.html"},
-    {"@type":"VideoObject","name":"SasNotch in 50 seconds","description":"A short tour of SasNotch, the free notch app for Mac: your day at a glance, heads-ups when things happen, and 76 tools you can switch on or off.","thumbnailUrl":"https://sasnotch.vercel.app/videos/promo.jpg","uploadDate":"2026-10-27","duration":"PT50S","contentUrl":"https://sasnotch.vercel.app/videos/promo.mp4"},
+    {"@type":"VideoObject","name":"SasNotch in 35 seconds","description":"A short tour of SasNotch 1.2, the free notch app for Mac: the glass island, its tiles, your calendar and reminders, timer presets, battery heads-ups and the Features page.","thumbnailUrl":"https://sasnotch.vercel.app/videos/promo.jpg","uploadDate":"2026-12-02","duration":"PT35S","contentUrl":"https://sasnotch.vercel.app/videos/promo.mp4"},
+    {"@type":"VideoObject","name":"What's new in SasNotch 1.2","description":"Liquid Glass, timer presets, selfies in Mirror, a charge limit reminder, a Terminal tab and a simpler first setup.","thumbnailUrl":"https://sasnotch.vercel.app/videos/whats-new.jpg","uploadDate":"2026-12-02","duration":"PT32S","contentUrl":"https://sasnotch.vercel.app/videos/whats-new.mp4"},
     {"@type":"VideoObject","name":"Install SasNotch in 45 seconds","description":"How to install SasNotch on a Mac: download it, drag it into Applications, get past the first-launch warning with Open Anyway, and click Allow.","thumbnailUrl":"https://sasnotch.vercel.app/videos/install.jpg","uploadDate":"2026-10-27","duration":"PT45S","contentUrl":"https://sasnotch.vercel.app/videos/install.mp4"},
-    {"@type":"VideoObject","name":"Getting around SasNotch in 1 minute","description":"How to use SasNotch: the island in the notch, the menu bar sasquatch, and Settings.","thumbnailUrl":"https://sasnotch.vercel.app/videos/getting-around.jpg","uploadDate":"2026-10-27","duration":"PT1M","contentUrl":"https://sasnotch.vercel.app/videos/getting-around.mp4"}
+    {"@type":"VideoObject","name":"Getting around SasNotch in 1 minute","description":"How to use SasNotch: open the island, find every tile and its shortcut, the buttons around the island, the menu bar sasquatch, and Settings.","thumbnailUrl":"https://sasnotch.vercel.app/videos/getting-around.jpg","uploadDate":"2026-12-02","duration":"PT56S","contentUrl":"https://sasnotch.vercel.app/videos/getting-around.mp4"}
   ]}
   </script>
 </head>
@@ -74,7 +76,42 @@
     <symbol id="i-weather" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="4"/><path d="M12 3v1.5M4 11h1.5M6.3 5.3l1 1M17.7 5.3l-1 1"/><path d="M10 26h13a5 5 0 0 0 0-10 7 7 0 0 0-13 3 3.5 3.5 0 0 0 0 7Z" fill="#FFFDF8"/></g></symbol>
     <symbol id="i-timer" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="18" r="10"/><path d="M13 4h6M16 4v4M16 18l4-4M25 9l2-2"/></g></symbol>
     <symbol id="i-shelf" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v6a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3v-6"/><path d="M4 18h7l2 3h6l2-3h7"/><path d="M11 13V5h7l3 3v5"/></g></symbol>
-    <symbol id="i-drop" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l5 5M23 4.5a3.5 3.5 0 0 1 5 5l-3 3-5-5Z"/><path d="M19 10 8 21l-1 5 5-1 11-11"/></g></symbol>
+    <symbol id="i-windows" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="13" rx="2.5"/><path d="M4 12h16"/><rect x="12" y="13" width="16" height="13" rx="2.5" fill="#F6EDDA"/><path d="M12 17h16"/></g></symbol>
+    <!-- Island icons: line drawings standing in for the SF Symbols the app uses. -->
+    <symbol id="s-sliders" viewBox="0 0 24 24"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="s-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="s-note" viewBox="0 0 24 24"><path d="M10 17.5V5l8-1.5v2.6L10 7.6"/><circle cx="7.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="s-note-fill" viewBox="0 0 24 24"><path fill="#FF375F" stroke="none" d="M9 17.6V4.4c0-.5.3-.9.8-1l7.6-1.6c.6-.1 1.1.3 1.1.9v2.6c0 .5-.3.9-.8 1L11 7.8v9.8c0 2-1.6 3.4-3.5 3.4S4.5 19.9 4.5 18.2 6 15 7.5 15c.6 0 1.1.1 1.5.4Z"/></symbol>
+    <symbol id="s-clip" viewBox="0 0 24 24"><rect x="5" y="7" width="11" height="14" rx="2"/><path d="M9 4h8a2 2 0 0 1 2 2v11"/><path d="M8 12h5M8 15.5h5"/></symbol>
+    <symbol id="s-tray" viewBox="0 0 24 24"><path d="M3.5 13 6 5.5h12l2.5 7.5v5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M3.5 13h5l1.3 2.3h4.4l1.3-2.3h5M8 8.5h8M7.2 11h9.6"/></symbol>
+    <symbol id="s-gauge" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 13l3.2-4M7 13h1M16 13h1M12 7.5v1M8.3 9.3l.7.7M15 10l.7-.7"/></symbol>
+    <symbol id="s-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5"/></symbol>
+    <symbol id="s-cal-fill" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3.5" fill="#FF453A" stroke="none"/><rect x="5" y="8.5" width="14" height="10.5" rx="1.5" fill="#fff" stroke="none" opacity=".2"/><g fill="#fff" stroke="none"><circle cx="8" cy="11.5" r="1"/><circle cx="12" cy="11.5" r="1"/><circle cx="16" cy="11.5" r="1"/><circle cx="8" cy="15.5" r="1"/><circle cx="12" cy="15.5" r="1"/><circle cx="16" cy="15.5" r="1"/></g></symbol>
+    <symbol id="s-bell" viewBox="0 0 24 24"><path d="M6.5 16.5v-5.5a5.5 5.5 0 0 1 11 0v5.5l1.8 1.8H4.7Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="s-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13 8.8 9.8M12 3v2"/></symbol>
+    <symbol id="s-timer-fill" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" stroke="#FF9F0A" stroke-width="2.2"/><path d="M12 13 8.6 9.6" stroke="#fff" stroke-width="2"/><path d="M12 3v2" stroke="#FF9F0A" stroke-width="2"/></symbol>
+    <symbol id="s-webcam" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="10" r="2.5"/><path d="M12 16.5V20M8.5 20.5h7"/></symbol>
+    <symbol id="s-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v8.5M8.5 12.5 12 16l3.5-3.5"/></symbol>
+    <symbol id="s-sparkles" viewBox="0 0 24 24"><path d="M10 4c.6 4 2 5.4 6 6-4 .6-5.4 2-6 6-.6-4-2-5.4-6-6 4-.6 5.4-2 6-6Z"/><path d="M17.5 13.5c.3 1.8 1 2.5 2.8 2.8-1.8.3-2.5 1-2.8 2.8-.3-1.8-1-2.5-2.8-2.8 1.8-.3 2.5-1 2.8-2.8Z"/></symbol>
+    <symbol id="s-grid" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.5"/></symbol>
+    <symbol id="s-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/><circle cx="12" cy="12" r="6.3"/></symbol>
+    <symbol id="s-chev-l" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></symbol>
+    <symbol id="s-chev-r" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="s-chev-d" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+    <symbol id="s-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="s-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="s-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4Z"/><path d="M12 13v8"/></symbol>
+    <symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+    <symbol id="s-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></symbol>
+    <symbol id="s-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M3 21h16"/></symbol>
+    <symbol id="s-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></symbol>
+    <symbol id="s-prev" viewBox="0 0 24 24"><path d="M11.5 6.5v11L3 12Zm9 0v11L12 12Z"/></symbol>
+    <symbol id="s-next" viewBox="0 0 24 24"><path d="M12.5 6.5v11L21 12Zm-9 0v11L12 12Z"/></symbol>
+    <symbol id="s-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8Z"/></symbol>
+    <symbol id="s-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></symbol>
+    <symbol id="s-camera" viewBox="0 0 24 24"><path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5L16 6.5h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.5" r="3.3"/></symbol>
+    <symbol id="s-eraser" viewBox="0 0 24 24"><path d="M14 4.5 20 10.5 11.5 19H7l-3-3Z"/><path d="M9 9.5l6 6M11.5 19H20"/></symbol>
+    <symbol id="s-term" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4"/></symbol>
   </svg>
 
   <header class="nav" id="top">
@@ -85,7 +122,7 @@
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Sections">
         <a href="#features">What it does</a>
-        <a href="#videos">Videos</a>
+        <a href="#new">New in 1.2</a>
         <a href="#install">Install</a>
         <a href="#learn">Learn</a>
         <a href="#faq">FAQ</a>
@@ -135,44 +172,173 @@
           </div>
 
           <div class="notch-wrap">
-            <button class="island" id="island" type="button" aria-expanded="false" aria-describedby="island-hint">
-              <span class="sr-only">Preview the SasNotch island</span>
-              <span class="island-compact" aria-hidden="true">
-                <span class="cmp-art"></span>
-                <span class="bars"><i></i><i></i><i></i><i></i></span>
-              </span>
-              <span class="island-body" aria-hidden="true">
-                <span class="pane pane-cal is-active" data-pane="Calendar">
-                  <span class="cal-date"><b>Tue</b><strong>14</strong></span>
-                  <span class="cal-list">
-                    <span class="cal-row"><em>9:30</em>Coffee with Mo</span>
-                    <span class="cal-row"><em>1:00</em>Team walk</span>
-                    <span class="cal-row cal-todo"><i></i>Water the ferns</span>
-                  </span>
-                </span>
-                <span class="pane pane-music" data-pane="Music">
-                  <span class="art"><span class="art-moon"></span></span>
-                  <span class="track">
-                    <b>Campfire Songs</b>
-                    <span>The Night Ferns</span>
-                    <span class="progress"><i></i></span>
-                    <span class="controls">
-                      <svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7Z"/></svg>
-                      <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
-                      <svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7Z"/></svg>
-                    </span>
-                  </span>
-                  <span class="bars bars-big"><i></i><i></i><i></i><i></i><i></i></span>
-                </span>
-                <span class="pane pane-timer" data-pane="Timer">
-                  <svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="ring-fill" cx="22" cy="22" r="18"/></svg>
-                  <span class="timer-text"><b>Tea</b><strong class="timer-count">3:42</strong></span>
-                  <span class="pill">Keep Awake · 1h left</span>
-                </span>
-                <span class="dots"><i class="is-active"></i><i></i><i></i></span>
-              </span>
-            </button>
-            <p class="sr-only" id="island-hint">A demo of what SasNotch shows in your notch: calendar, music and a timer.</p>
+            <!-- The island, drawn from SasNotch 1.2.0 (css/island.css). The video scenes in tools/video/ clone this element. -->
+            <div class="isl" id="island" data-open="false" data-pane="controls">
+              <div class="isl-panel">
+                <div class="isl-cam" aria-hidden="true"></div>
+                <button class="isl-toggle" type="button" aria-expanded="false" aria-controls="island-panes" data-isl-toggle>
+                  <span class="sr-only" data-isl-toggle-label>Open the island demo</span>
+                  <span class="isl-rest" aria-hidden="true"><span class="isl-rest-art"></span><span class="isl-bars"><i></i><i></i><i></i><i></i></span></span>
+                </button>
+                <div class="isl-panes" id="island-panes" role="group" aria-label="SasNotch island demo" inert>
+
+                  <div class="isl-pane" data-name="grid">
+                    <div class="isl-head">
+                      <button class="isl-round" type="button" data-isl-go="controls"><svg class="isl-ico" aria-hidden="true"><use href="#s-chev-l"/></svg><span class="sr-only">Back</span></button>
+                      <span class="isl-round" aria-hidden="true"><svg class="isl-ico"><use href="#s-search"/></svg></span>
+                    </div>
+                    <div class="isl-tiles">
+                      <button class="isl-tile" type="button" data-isl-go="controls"><svg class="isl-ico" aria-hidden="true"><use href="#s-sliders"/></svg><b>Controls</b><kbd>⌥⌘C</kbd></button>
+                      <div class="isl-tile" aria-hidden="true"><svg class="isl-ico"><use href="#s-speaker"/></svg><b>Volume mixer</b><kbd>⌥⌘V</kbd></div>
+                      <button class="isl-tile" type="button" data-isl-go="music"><svg class="isl-ico" aria-hidden="true"><use href="#s-note-fill"/></svg><b>Now Playing</b><kbd>⌥⌘M</kbd></button>
+                      <div class="isl-tile" aria-hidden="true"><svg class="isl-ico"><use href="#s-clip"/></svg><b>Clipboard</b><kbd>⌥⌘B</kbd></div>
+                      <div class="isl-tile" aria-hidden="true"><svg class="isl-ico"><use href="#s-tray"/></svg><b>Files</b><kbd>⌥⌘F</kbd></div>
+                      <button class="isl-tile" type="button" data-isl-go="system"><svg class="isl-ico" aria-hidden="true"><use href="#s-gauge"/></svg><b>System</b><kbd>⌥⌘I</kbd></button>
+                      <button class="isl-tile" type="button" data-isl-go="calendar"><svg class="isl-ico" aria-hidden="true"><use href="#s-cal-fill"/></svg><b>Calendar</b><kbd>⌥⌘A</kbd></button>
+                      <div class="isl-tile" aria-hidden="true"><svg class="isl-ico"><use href="#s-bell"/></svg><b>Notifications</b><kbd>⌥⌘N</kbd></div>
+                      <button class="isl-tile" type="button" data-isl-go="timer"><svg class="isl-ico" aria-hidden="true"><use href="#s-timer-fill"/></svg><b>Timer</b><kbd>⌥⌘R</kbd></button>
+                      <div class="isl-tile" aria-hidden="true"><svg class="isl-ico"><use href="#s-webcam"/></svg><b>Mirror</b><kbd>⌥⌘W</kbd></div>
+                      <div class="isl-tile" aria-hidden="true"><svg class="isl-ico"><use href="#s-down"/></svg><b>Downloads</b><kbd>⌥⌘D</kbd></div>
+                      <div class="isl-tile" aria-hidden="true"><svg class="isl-ico"><use href="#s-sparkles"/></svg><b>AI Agents</b><kbd>⌥⌘G</kbd></div>
+                    </div>
+                    <svg class="isl-pin" aria-hidden="true"><use href="#s-pin"/></svg>
+                  </div>
+
+                  <div class="isl-pane" data-name="controls">
+                    <div class="isl-sliders" aria-hidden="true">
+                      <span class="isl-slider"><svg class="isl-ico"><use href="#s-speaker"/></svg><i class="v-42"></i></span>
+                      <span class="isl-slider"><svg class="isl-ico"><use href="#s-sun"/></svg><i class="v-64"></i></span>
+                    </div>
+                    <div class="isl-np">
+                      <span class="isl-art" aria-hidden="true"></span>
+                      <span class="isl-track"><b>Campfire Songs</b><span>The Night Ferns</span></span>
+                      <span class="isl-transport" aria-hidden="true"><svg><use href="#s-prev"/></svg><span class="isl-play"><svg><use href="#s-play"/></svg></span><svg><use href="#s-next"/></svg></span>
+                    </div>
+                    <div class="isl-quick">
+                      <span class="isl-q" aria-hidden="true"><span class="isl-round"><svg class="isl-ico"><use href="#s-speaker"/></svg></span>Volume mixer</span>
+                      <span class="isl-q" aria-hidden="true"><span class="isl-round"><svg class="isl-ico"><use href="#s-cup"/></svg></span>Keep awake</span>
+                      <span class="isl-q" aria-hidden="true"><span class="isl-round"><svg class="isl-ico"><use href="#s-moon"/></svg></span>Focus</span>
+                      <button class="isl-q" type="button" data-isl-go="timer"><span class="isl-round"><svg class="isl-ico" aria-hidden="true"><use href="#s-timer"/></svg></span>Timer</button>
+                      <button class="isl-q" type="button" data-isl-go="calendar"><span class="isl-round"><svg class="isl-ico" aria-hidden="true"><use href="#s-cal"/></svg></span>Tue 1:00 PM<small>Team walk</small></button>
+                    </div>
+                  </div>
+
+                  <div class="isl-pane" data-name="music">
+                    <span class="isl-art" aria-hidden="true"></span>
+                    <span class="isl-music-text"><b>Campfire Songs</b><span>The Night Ferns</span></span>
+                    <span class="isl-viz" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <span class="isl-progress" aria-hidden="true"><span>1:12</span><i class="p-33"></i><span>-2:28</span></span>
+                    <span class="isl-transport" aria-hidden="true"><svg><use href="#s-prev"/></svg><span class="isl-play"><svg><use href="#s-pause"/></svg></span><svg><use href="#s-next"/></svg></span>
+                    <span class="isl-airplay" aria-hidden="true"><svg class="isl-ico"><use href="#s-laptop"/></svg></span>
+                  </div>
+
+                  <div class="isl-pane" data-name="calendar">
+                    <span class="isl-cal-month">October 2026</span>
+                    <span class="isl-cal-nav" aria-hidden="true"><span class="isl-round"><svg class="isl-ico"><use href="#s-chev-l"/></svg></span><span class="isl-round"><svg class="isl-ico"><use href="#s-dot"/></svg></span><span class="isl-round"><svg class="isl-ico"><use href="#s-chev-r"/></svg></span></span>
+                    <div class="isl-month" aria-hidden="true"><span class="dow">S</span><span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="out">27</span><span class="out">28</span><span class="out">29</span><span class="out">30</span><span>1</span><span class="dot">2</span><span>3</span><span>4</span><span>5</span><span class="dot">6</span><span>7</span><span>8</span><span class="dot">9</span><span>10</span><span>11</span><span>12</span><span class="today dot">13</span><span>14</span><span class="dot">15</span><span class="dot">16</span><span>17</span><span>18</span><span>19</span><span class="dot">20</span><span>21</span><span>22</span><span class="dot">23</span><span>24</span><span>25</span><span>26</span><span class="dot">27</span><span>28</span><span class="dot">29</span><span>30</span><span>31</span></div>
+                    <span class="isl-cal-divider" aria-hidden="true"></span>
+                    <div class="isl-agenda">
+                      <h4>Next 7 days</h4>
+                      <span class="isl-day">Tue Oct 13</span>
+                      <div class="isl-event"><small>Up next</small><b>Coffee with Mo</b><span>9:30 AM · 10:00 AM</span></div>
+                      <div class="isl-rem-head">Reminders <span>2</span><em>Due today</em></div>
+                      <div class="isl-rem"><button type="button" aria-pressed="false" data-isl-tick><span class="sr-only">Done: Water the ferns</span></button><span>Water the ferns</span><time>9:00 AM</time></div>
+                      <div class="isl-rem"><button type="button" aria-pressed="false" data-isl-tick><span class="sr-only">Done: Return library books</span></button><span>Return library books</span><time>5:00 PM</time></div>
+                    </div>
+                  </div>
+
+                  <div class="isl-pane" data-name="timer">
+                    <div class="isl-head">
+                      <span class="isl-head-title">Timer <svg class="isl-ico" aria-hidden="true"><use href="#s-chev-d"/></svg></span>
+                      <span class="isl-head-end"><button class="isl-timer-start" type="button" data-isl-start>Start</button></span>
+                    </div>
+                    <div class="isl-ruler" aria-hidden="true">
+                      <div class="isl-ruler-nums"><span class="at-0">1</span><span class="at-21">5</span><span class="off at-47">10</span><span class="off at-73">15</span><span class="off at-100">20</span></div>
+                      <div class="isl-ticks" data-isl-ticks><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <span class="isl-ruler-mark at-21" data-isl-mark></span>
+                    </div>
+                    <div class="isl-clock">
+                      <strong data-isl-clock>05:00</strong>
+                      <button class="isl-presets-btn" type="button" aria-haspopup="menu" aria-expanded="false" data-isl-presets>Presets <svg class="isl-ico" aria-hidden="true"><use href="#s-chev-d"/></svg></button>
+                    </div>
+                  </div>
+
+                  <div class="isl-pane" data-name="system">
+                    <div class="isl-metrics" aria-hidden="true">
+                      <div class="isl-metric"><small>CPU</small><b>17%</b><i class="v-17"></i></div>
+                      <div class="isl-metric"><small>GPU</small><b>13%</b><i class="v-13"></i></div>
+                      <div class="isl-metric"><small>Memory</small><b>62%</b><i class="v-62"></i></div>
+                      <div class="isl-metric wide"><small>Battery</small><b>80%</b><i class="v-80"></i></div>
+                      <div class="isl-metric wide"><small>Network</small><b>↓ 2.8 KB/s</b></div>
+                      <div class="isl-metric wide"><small>Available</small><b>238 GB</b><i class="v-52"></i></div>
+                      <div class="isl-metric wide"><small>Power</small><b>9W</b></div>
+                    </div>
+                  </div>
+
+                  <div class="isl-pane" data-name="mirror">
+                    <div class="isl-head"><span class="isl-head-title">Mirror</span></div>
+                    <div class="isl-mirror-view" aria-hidden="true">
+                      <svg viewBox="0 0 382 216" preserveAspectRatio="xMidYMid slice">
+                        <rect width="382" height="216" fill="#21402F"/>
+                        <path d="M0 150 40 92 70 130 110 70 150 128 190 84 236 140 280 76 320 124 382 80V216H0Z" fill="#183026"/>
+                        <circle cx="318" cy="40" r="14" fill="#F6E7C1"/>
+                        <g transform="translate(18 58) scale(.19)">
+                          <path fill="#5B3A22" d="M110 960C115 810 160 720 250 676C290 656 318 632 338 604C332 590 328 578 322 560C340 570 352 576 362 580C316 470 346 306 492 292L506 258L530 292C678 306 708 470 662 580C672 576 684 570 702 560C696 578 692 590 686 604C706 632 734 656 774 676C864 720 909 810 914 960Z"/>
+                          <path fill="#F3E7D3" d="M398 474C440 462 486 470 512 494C538 470 584 462 626 474C644 560 604 654 512 660C420 654 380 560 398 474Z"/>
+                          <g fill="#5B3A22"><circle cx="462" cy="530" r="22"/><circle cx="562" cy="530" r="22"/><ellipse cx="512" cy="582" rx="40" ry="20"/></g>
+                          <path d="M474 620Q512 644 550 620" fill="none" stroke="#5B3A22" stroke-width="16" stroke-linecap="round"/>
+                        </g>
+                      </svg>
+                    </div>
+                    <span class="isl-flash"></span>
+                    <span class="isl-shutter" aria-hidden="true"><svg class="isl-ico"><use href="#s-camera"/></svg></span>
+                    <span class="isl-copied">Copied</span>
+                  </div>
+
+                  <div class="isl-pane" data-name="terminal">
+                    <div class="isl-head">
+                      <span class="isl-head-title">Terminal</span>
+                      <span class="isl-head-end" aria-hidden="true"><span class="isl-round"><svg class="isl-ico"><use href="#s-eraser"/></svg></span><span class="isl-round"><svg class="isl-ico"><use href="#s-term"/></svg></span></span>
+                    </div>
+                    <div class="isl-term" data-isl-term><p class="cmd">uptime</p><p>9:41  up 3 days,  2:14, 2 users, load averages: 1.62 1.48 1.40</p></div>
+                    <div class="isl-term-input" data-isl-term-input>Command</div>
+                  </div>
+
+                  <div class="isl-pane" data-name="notice">
+                    <div class="isl-notice">
+                      <span class="isl-batt" aria-hidden="true"></span>
+                      <span class="isl-notice-text"><b>Time to unplug</b><span>Battery at 80%. Unplug to keep it at your limit.</span></span>
+                      <span class="isl-notice-pct">80%</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="isl-menu" role="menu" aria-label="Timer presets" data-isl-menu>
+                <button type="button" role="menuitem" data-isl-preset="25">Focus · 25m</button>
+                <button type="button" role="menuitem" data-isl-preset="5">Break · 5m</button>
+                <button type="button" role="menuitem" data-isl-preset="45">Deep Work · 45m</button>
+                <hr role="separator">
+                <span class="isl-menu-item" role="menuitem" aria-disabled="true">New Preset…</span>
+              </div>
+
+              <div class="isl-orbit isl-orbit-left" inert>
+                <button class="isl-round" type="button" data-isl-go="grid"><svg class="isl-ico" aria-hidden="true"><use href="#s-grid"/></svg><span class="sr-only">All sections</span></button>
+                <button class="isl-round" type="button" data-isl-go="timer"><svg class="isl-ico" aria-hidden="true"><use href="#s-timer"/></svg><span class="sr-only">Timer</span></button>
+                <span class="isl-round" aria-hidden="true"><svg class="isl-ico"><use href="#s-clip"/></svg></span>
+              </div>
+              <div class="isl-orbit isl-orbit-right" inert aria-hidden="true">
+                <span class="isl-round"><svg class="isl-ico"><use href="#s-gear"/></svg></span>
+                <span class="isl-round"><svg class="isl-ico"><use href="#s-speaker"/></svg></span>
+                <span class="isl-round"><svg class="isl-ico"><use href="#s-tray"/></svg></span>
+              </div>
+              <div class="isl-orbit isl-orbit-bottom" inert>
+                <button class="isl-round" type="button" data-isl-go="music"><svg class="isl-ico" aria-hidden="true"><use href="#s-note"/></svg><span class="sr-only">Now Playing</span></button>
+                <span class="isl-round" aria-hidden="true"><svg class="isl-ico"><use href="#s-webcam"/></svg></span>
+                <span class="isl-round" aria-hidden="true"><svg class="isl-ico"><use href="#s-sparkles"/></svg></span>
+              </div>
+            </div>
           </div>
 
           <div class="hero-copy">
@@ -195,7 +361,7 @@
               </div>
             </div>
             <button class="btn btn-ghost btn-tour" type="button" data-tour aria-haspopup="dialog">
-              <svg class="btn-icon" aria-hidden="true"><use href="#i-play"/></svg>Watch the 50s tour
+              <svg class="btn-icon" aria-hidden="true"><use href="#i-play"/></svg>Watch the 35s tour
             </button>
           </div>
         </div>
@@ -206,15 +372,15 @@
     <section class="section section-videos" id="videos" aria-labelledby="videos-title">
       <div class="wrap">
         <h2 id="videos-title">See it in action</h2>
-        <p class="section-lede">Fifty seconds of SasNotch at work. It has music, but no talking.</p>
+        <p class="section-lede">Thirty-five seconds of SasNotch 1.2 at work. It has music, but no talking.</p>
         <div class="video-frame video-frame-big">
-          <video id="promo-video" controls playsinline preload="none" data-poster="/videos/promo.jpg" width="1920" height="1080" aria-label="SasNotch tour, 50 seconds, music only" aria-describedby="promo-notes">
+          <video id="promo-video" controls playsinline preload="none" data-poster="/videos/promo.jpg" width="1920" height="1080" aria-label="SasNotch tour, 35 seconds, music only" aria-describedby="promo-notes">
             <source src="/videos/promo.mp4" type="video/mp4">
           </video>
         </div>
         <div class="video-notes" id="promo-notes">
           <h3>In this video</h3>
-          <p>It asks which notch app you'd bring along, then shows SasNotch at work: today's events and reminders in the notch, heads-ups for charging, headphones and Focus, and window switching and snapping. It has 76 tools in all, and you turn on only the ones you want. It ends with the free download.</p>
+          <p>It asks which app you'd pack for the woods, then opens the island: the glass panel with your music and controls, the grid of twelve tiles, today's events and reminders, a timer started from a preset, and the notice that tells you to unplug. It ends on the Features page and the free download.</p>
         </div>
       </div>
     </section>
@@ -227,40 +393,103 @@
       <div class="wrap">
         <h2 id="features-title">What it does</h2>
         <p class="section-lede">It stays tucked into the notch until you need it. Sasquatches are good at that.</p>
-        <ul class="cards" role="list">
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-hover"/></svg><h3>Hover to open</h3><p>Point at the notch and the island opens. Click inside and it stays open until you're done.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-cal"/></svg><h3>Calendar and reminders</h3><p>Today's events at a glance. Reminders due today sit just below, and you can tick them off right there.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-awake"/></svg><h3>Keep Awake</h3><p>Stop your Mac from dozing off, for anything from 15 minutes to 8 hours, or until you turn it off.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-music"/></svg><h3>Music visualizer</h3><p>See what's playing and control it. Little bars bounce along with the song.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Charging and Bluetooth pop-ups</h3><p>Plug in your charger or connect your headphones, and a small pop-up shows the battery level.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-focus"/></svg><h3>Focus, camera and mic notices</h3><p>A quick heads-up when Focus turns on or off, or when an app starts using your camera or microphone.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-weather"/></svg><h3>Lock screen weather</h3><p>Check the weather before you even unlock. While your Mac charges, the lock screen shows the battery too.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-timer"/></svg><h3>Timers</h3><p>Start a timer from the notch and keep an eye on it while you work.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-shelf"/></svg><h3>Shelf</h3><p>Drop files on the notch to park them for a bit. Drag them back out when you need them.</p></li>
-          <li class="card"><svg class="card-icon" aria-hidden="true"><use href="#i-drop"/></svg><h3>Color picker</h3><p>Pick any color on your screen and copy its code.</p></li>
-        </ul>
-        <!-- The default setup from 1.2.0 on. Names follow the batch brief; check them against the shipped app. -->
+        <div class="groups">
+          <section class="group" aria-labelledby="g-island">
+            <h3 id="g-island">In the island</h3>
+            <ul class="feats" role="list">
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-hover"/></svg><p><b>Hover to open.</b> Point at the notch and the island opens. Click inside and it stays open until you press Esc.</p></li>
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-cal"/></svg><p><b>Calendar and reminders.</b> The month, the next seven days, and today's reminders, which you can tick off right there.</p></li>
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-music"/></svg><p><b>Now Playing.</b> See what's playing, skip a song or pause it, without leaving what you're doing.</p></li>
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-timer"/></svg><p><b>Timers.</b> Slide to a length or pick a preset. The countdown stays in the notch while you work.</p></li>
+            </ul>
+          </section>
+          <section class="group" aria-labelledby="g-heads">
+            <h3 id="g-heads">Heads-ups</h3>
+            <ul class="feats" role="list">
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-bolt"/></svg><p><b>Charging and headphones.</b> Plug in your charger or connect your headphones, and the island shows the battery level.</p></li>
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-focus"/></svg><p><b>Focus, camera and mic.</b> A quick notice when Focus changes, or when an app starts using your camera or microphone.</p></li>
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-weather"/></svg><p><b>Lock screen.</b> Weather, music and your next event above the password field, and the battery while it charges.</p></li>
+            </ul>
+          </section>
+          <section class="group" aria-labelledby="g-around">
+            <h3 id="g-around">Around your Mac</h3>
+            <ul class="feats" role="list">
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-awake"/></svg><p><b>Keep Awake.</b> Stop your Mac from dozing off, for anything from 15 minutes to 8 hours, or until you turn it off.</p></li>
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-shelf"/></svg><p><b>Files and clipboard.</b> Drop files on the notch to park them, and drag them back out later. What you copy is kept in a history.</p></li>
+              <li><svg class="feat-icon" aria-hidden="true"><use href="#i-windows"/></svg><p><b>Windows.</b> Switch apps with live previews and snap windows to the edges of the screen.</p></li>
+            </ul>
+          </section>
+        </div>
         <div class="setup">
           <h3 class="setup-title">What's on from the start</h3>
           <div class="tiers">
             <div class="tier">
               <h4>In the island</h4>
-              <p>12 tiles, always on.</p>
+              <p>12 tiles, always installed.</p>
               <ul class="chips" role="list"><li>Controls</li><li>Volume mixer</li><li>Now Playing</li><li>Clipboard</li><li>Files</li><li>System</li><li>Calendar</li><li>Notifications</li><li>Timer</li><li>Mirror</li><li>Downloads</li><li>AI Agents</li></ul>
             </div>
             <div class="tier">
-              <h4>On the Features page</h4>
-              <p>12 more tools. These four start on:</p>
-              <ul class="chips" role="list"><li>Window switcher</li><li>Window layout and snapping</li><li>Keep Awake</li><li>Brightness</li></ul>
-              <p>These are one click away:</p>
-              <ul class="chips" role="list"><li>Screenshot</li><li>Screen OCR</li><li>Color picker</li><li>Text snippets</li><li>Finder cut and paste</li><li>Dock previews</li><li>Uninstaller</li><li>Mic mute</li></ul>
+              <h4>More tools</h4>
+              <p>12 on the Features page. These four start on:</p>
+              <ul class="chips" role="list"><li>Window switcher</li><li>Window layout</li><li>Keep awake</li><li>Displays</li></ul>
+              <p>The rest are a switch away:</p>
+              <ul class="chips" role="list"><li>Screenshot</li><li>Copy text from screen</li><li>Color picker</li><li>Text snippets</li><li>Cut &amp; paste</li><li>Dock Preview</li><li>Uninstaller</li><li>Mute microphone</li></ul>
             </div>
             <div class="tier">
-              <h4>Under Advanced</h4>
-              <p>Everything else. It stays out of the way until you go looking.</p>
+              <h4>Advanced features</h4>
+              <p>Everything else, folded away. Each one installs only when you choose it.</p>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-new" id="new" aria-labelledby="new-title">
+      <div class="wrap">
+        <h2 id="new-title">New in 1.2</h2>
+        <p class="section-lede">Out since 4 November. Already on an older version? <span class="nowrap">Right-click</span> the sasquatch in the menu bar and choose <b class="nowrap">Check for updates…</b></p>
+        <div class="video-block">
+          <div class="video-frame">
+            <video id="new-video" controls playsinline preload="none" data-poster="/videos/whats-new.jpg" width="1920" height="1080" aria-label="What's new in SasNotch 1.2, 32 seconds, music only" aria-describedby="new-notes">
+              <source src="/videos/whats-new.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="chapters" role="group" aria-label="Jump to a part of the what's new video">
+            <button class="chapter" type="button" data-video="new" data-t="3"><time>0:03</time> Liquid Glass</button>
+            <button class="chapter" type="button" data-video="new" data-t="8"><time>0:08</time> Timer presets</button>
+            <button class="chapter" type="button" data-video="new" data-t="13"><time>0:13</time> Selfies</button>
+            <button class="chapter" type="button" data-video="new" data-t="18"><time>0:18</time> Charge limit</button>
+            <button class="chapter" type="button" data-video="new" data-t="23"><time>0:23</time> Terminal</button>
+            <button class="chapter" type="button" data-video="new" data-t="27"><time>0:27</time> Simpler start</button>
+          </div>
+        </div>
+        <dl class="changes" id="new-notes">
+          <div class="change">
+            <dt>Liquid Glass</dt>
+            <dd>On macOS 26 the open island is glass, so your wallpaper shows through. Only the camera housing stays black. Light, Regular and Extra clear are in Settings › General.</dd>
+          </div>
+          <div class="change">
+            <dt>Timer presets</dt>
+            <dd>Focus 25, Break 5 and Deep Work 45 sit in a Presets menu under the timer. Add up to 12 of your own, from 1 to 180 minutes.</dd>
+          </div>
+          <div class="change">
+            <dt>Selfies in Mirror</dt>
+            <dd>The camera button copies the frame on screen, flipped like the preview, so you can paste it anywhere. A switch in Settings also saves each one to Downloads.</dd>
+          </div>
+          <div class="change">
+            <dt>A reminder to unplug</dt>
+            <dd>Pick a charge limit from 50 to 100%. When your Mac reaches it, the island and a notification tell you to unplug. It's only a reminder: SasNotch can't stop your Mac from charging. Off until you turn it on in Settings › Dynamic Island › Activity.</dd>
+          </div>
+          <div class="change">
+            <dt>Terminal tab</dt>
+            <dd>Run one command at a time in your login shell, right from the island (⌥⌘X). It's off by default, under Advanced features. It never runs sudo, and programs that take over the screen, like vim, still need Terminal.</dd>
+          </div>
+          <div class="change">
+            <dt>A simpler start</dt>
+            <dd>New installs get the 12 island tiles and four tools, and nothing else. Updating from 1.1? You keep your setup, and SasNotch asks once whether you'd like the new one.</dd>
+          </div>
+        </dl>
+        <p class="changes-more">The Watch section is gone, and a resting island now checks your windows once a second instead of four times, so it uses less CPU. <a href="/updates">Read the full notes</a>.</p>
       </div>
     </section>
 
@@ -378,27 +607,29 @@
     <section class="section section-learn" id="learn" aria-labelledby="learn-title">
       <div class="wrap">
         <h2 id="learn-title">Learn SasNotch in 1 minute</h2>
-        <p class="section-lede">There are three places to know: the island, the menu bar and Settings.</p>
+        <p class="section-lede">Four things to know: the island, its tiles, the menu bar and Settings.</p>
         <div class="video-block">
           <div class="video-frame">
-            <video id="learn-video" controls playsinline preload="none" data-poster="/videos/getting-around.jpg" width="1920" height="1080" aria-label="Getting around SasNotch, 1 minute, music only" aria-describedby="learn-notes">
+            <video id="learn-video" controls playsinline preload="none" data-poster="/videos/getting-around.jpg" width="1920" height="1080" aria-label="Getting around SasNotch, 56 seconds, music only" aria-describedby="learn-notes">
               <source src="/videos/getting-around.mp4" type="video/mp4">
             </video>
           </div>
           <div class="chapters" role="group" aria-label="Jump to a part of the getting-around video">
             <button class="chapter" type="button" data-video="learn" data-t="3"><time>0:03</time> The island</button>
-            <button class="chapter" type="button" data-video="learn" data-t="20"><time>0:20</time> Menu bar</button>
-            <button class="chapter" type="button" data-video="learn" data-t="29"><time>0:29</time> Settings</button>
+            <button class="chapter" type="button" data-video="learn" data-t="15"><time>0:15</time> Tiles and shortcuts</button>
+            <button class="chapter" type="button" data-video="learn" data-t="27"><time>0:27</time> Menu bar</button>
+            <button class="chapter" type="button" data-video="learn" data-t="34"><time>0:34</time> Settings</button>
           </div>
           <div class="video-notes" id="learn-notes">
             <h3>In this video</h3>
-            <p>Point at the notch and the island opens, with your calendar, music and timers in sections you can switch between. Right-click the sasquatch in the menu bar for quick controls. In Settings, search for any option, pick which features to use, and tune each tool on its own page, including the size and layout of the island itself.</p>
+            <p>Point at the notch and the island opens. Click to keep it open, and press Esc to close it. The grid button shows every tile with its ⌥⌘ shortcut, and the round buttons around the island are shortcuts you can change. Right-click the sasquatch in the menu bar for quick controls. In Settings, search for any option, turn tools on or off on the Features page, and arrange the island's buttons on the Dynamic Island page.</p>
           </div>
         </div>
         <ol class="tips" role="list">
-          <li class="tip"><span class="tip-num" aria-hidden="true">1</span><h3>Point at the notch</h3><p>The island opens on its own. Move away and it tucks itself back in.</p></li>
-          <li class="tip"><span class="tip-num" aria-hidden="true">2</span><h3>Right-click the menu bar sasquatch</h3><p>Settings, Keep Awake, Pause Island, updates and Quit are all there.</p></li>
-          <li class="tip"><span class="tip-num" aria-hidden="true">3</span><h3>Settings › Features</h3><p>Turn tools on or off. Anything you switch off stops loading.</p></li>
+          <li class="tip"><span class="tip-num" aria-hidden="true">1</span><h3>Point at the notch</h3><p>The island opens on its own. Click inside to keep it open, and press Esc to close it.</p></li>
+          <li class="tip"><span class="tip-num" aria-hidden="true">2</span><h3>Press the grid button</h3><p>Every tile is there with its ⌥⌘ shortcut. The round buttons around the island can be changed in Settings › Dynamic Island.</p></li>
+          <li class="tip"><span class="tip-num" aria-hidden="true">3</span><h3>Right-click the menu bar sasquatch</h3><p>Settings, Keep Awake, Pause Island, updates and Quit are all there.</p></li>
+          <li class="tip"><span class="tip-num" aria-hidden="true">4</span><h3>Settings › Features</h3><p>Turn tools on or off. Anything you switch off stops loading.</p></li>
         </ol>
       </div>
     </section>
@@ -424,19 +655,23 @@
           </details>
           <details>
             <summary>How do I use it?</summary>
-            <p>Point at the notch to open the island. Right-click the sasquatch in the menu bar for quick controls, and use Settings › Features to pick your tools. The <a href="#learn-0:03" data-jump>1-minute guide</a> shows all three.</p>
+            <p>Point at the notch to open the island, and press the grid button to see every tile. Right-click the sasquatch in the menu bar for quick controls, and use Settings › Features to pick your tools. The <a href="#learn-0:03" data-jump>1-minute guide</a> shows all three.</p>
           </details>
           <details>
             <summary>Is it safe?</summary>
             <p>The code is public on <a href="https://github.com/Rsunthar2027/SasNotch">GitHub</a>, so anyone can read exactly what SasNotch does. Every update is signed, and SasNotch checks that signature before it installs anything.</p>
           </details>
           <details>
+            <summary>Do I need macOS 26?</summary>
+            <p>No. SasNotch runs on macOS 14 Sonoma and later. The glass island needs macOS 26. On macOS 14 and 15 the open island has a blurred background instead.</p>
+          </details>
+          <details>
             <summary>How do I update it?</summary>
-            <p>You don't have to do anything. SasNotch checks for a new version once a day and asks before it installs one. You can also click its menu bar icon and choose <b>Check for Updates</b>.</p>
+            <p>You don't have to do anything. SasNotch checks for a new version once a day and asks before it installs one. You can also right-click its menu bar icon and choose <b>Check for updates…</b></p>
           </details>
           <details>
             <summary>How do I uninstall it?</summary>
-            <p>Click the SasNotch icon in the menu bar and choose <b>Quit</b>. Then drag SasNotch from your Applications folder to the Trash.</p>
+            <p>Right-click the SasNotch icon in the menu bar and choose <b>Quit SasNotch</b>. Then drag SasNotch from your Applications folder to the Trash.</p>
           </details>
         </div>
         <p class="faq-more">Stuck installing? <a href="#install-0:04" data-jump>Watch the 45-second install video</a>.</p>
@@ -464,26 +699,10 @@
     </section>
     <!-- latest-update:end -->
 
-    <section class="section section-feedback" id="feedback" aria-labelledby="feedback-title">
-      <div class="wrap wrap-narrow">
-        <h2 id="feedback-title">What people say</h2>
-        <!-- Empty state. Remove this block when the first real quote goes in below. -->
-        <div class="feedback-empty">
-          <p class="feedback-note">No feedback yet. If you've tried SasNotch, say what works and what doesn't.</p>
-          <a class="btn btn-big" href="https://github.com/Rsunthar2027/SasNotch/issues/new/choose">Share feedback</a>
-          <p class="feedback-fine">Opens GitHub, which needs a free account.</p>
-        </div>
-        <!-- Quote cards: real quotes only, each linked to where it was said. Uncomment the list,
-             copy one <li> per quote and replace the placeholders. Styles are in site.css under "Feedback".
-        <ul class="quotes" role="list">
-          <li class="quote">
-            <blockquote><p>Quote text here</p></blockquote>
-            <p class="quote-by"><a href="LINK-TO-THE-ORIGINAL-POST">Name or handle</a>, where it was said</p>
-          </li>
-        </ul>
-        -->
-      </div>
-    </section>
+    <!-- Feedback section, hidden until the first real quote (2 Dec 2026: none yet).
+         To bring it back: restore the section from git (808fe30, public/index.html, id="feedback"),
+         add one <li class="quote"> per real quote linked to its source, and drop the empty state.
+         Styles are still in site.css under "Feedback". -->
 
     <section class="cta" aria-labelledby="cta-title">
       <div class="cta-sky" aria-hidden="true"><div class="moon moon-small"></div></div>
@@ -527,15 +746,15 @@
   </footer>
   <dialog class="modal" id="tour-modal" aria-labelledby="tour-title">
     <div class="modal-head">
-      <h2 id="tour-title">SasNotch in 50 seconds</h2>
+      <h2 id="tour-title">SasNotch in 35 seconds</h2>
       <button class="modal-close" type="button" data-close><svg aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Close video</span></button>
     </div>
     <div class="video-frame">
-      <video id="tour-video" controls playsinline preload="none" data-poster="/videos/promo.jpg" width="1920" height="1080" aria-label="SasNotch tour, 50 seconds, music only" aria-describedby="tour-notes">
+      <video id="tour-video" controls playsinline preload="none" data-poster="/videos/promo.jpg" width="1920" height="1080" aria-label="SasNotch tour, 35 seconds, music only" aria-describedby="tour-notes">
         <source src="/videos/promo.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="modal-notes" id="tour-notes">In this video: today's events and reminders in the notch, heads-ups for charging, headphones and Focus, window tools, and the 76 features you can switch on or off. Music only, no talking.</p>
+    <p class="modal-notes" id="tour-notes">In this video: the glass island and its tiles, today's events and reminders, a timer preset, the reminder to unplug, and the Features page. Music only, no talking.</p>
   </dialog>
   <div class="toast" role="status" aria-live="polite" data-toast><span data-toast-text></span> <a href="#install-0:00" data-jump data-toast-link hidden>Watch the 45s guide</a></div>
 </body>

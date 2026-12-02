@@ -124,6 +124,7 @@
     promo: document.getElementById("promo-video"),
     install: document.getElementById("install-video"),
     learn: document.getElementById("learn-video"),
+    new: document.getElementById("new-video"),
     tour: document.getElementById("tour-video")
   };
   var allVideos = Object.keys(videos).map(function (key) { return videos[key]; }).filter(Boolean);
@@ -175,7 +176,7 @@
 
   // Links like #install-0:17 or #learn-0:20.
   var parseJump = function (hash) {
-    var match = /^#(promo|install|learn)-(\d+):(\d{2})$/.exec(hash || "");
+    var match = /^#(promo|install|learn|new)-(\d+):(\d{2})$/.exec(hash || "");
     return match ? { video: videos[match[1]], seconds: Number(match[2]) * 60 + Number(match[3]) } : null;
   };
   document.addEventListener("click", function (event) {
@@ -254,105 +255,183 @@
   }
 
   /* ---------- The island demo ---------- */
+  // Mirrors SasNotch 1.2.0: hover opens it, a click keeps it open, Esc closes it.
+  // The grid button and the tiles switch pages; the timer's Presets menu works.
 
   var island = document.getElementById("island");
   if (island) {
-    var panes = island.querySelectorAll(".pane");
-    var dots = island.querySelectorAll(".dots i");
-    var count = island.querySelector(".timer-count");
-    var ring = island.querySelector(".ring-fill");
-    var current = 0;
-    var cycleTimer = null;
-    var closeTimer = null;
-    var tickTimer = null;
-    var openedAt = 0;
+    var screenEl = island.closest(".screen");
+    var toggle = island.querySelector("[data-isl-toggle]");
+    var toggleLabel = island.querySelector("[data-isl-toggle-label]");
+    var panes = island.querySelector(".isl-panes");
+    var orbits = island.querySelectorAll(".isl-orbit");
+    var menu = island.querySelector("[data-isl-menu]");
+    var presetsButton = island.querySelector("[data-isl-presets]");
+    var clock = island.querySelector("[data-isl-clock]");
+    var startButton = island.querySelector("[data-isl-start]");
+    var mark = island.querySelector("[data-isl-mark]");
+    var ticks = island.querySelectorAll("[data-isl-ticks] i");
+    var TALL = { grid: true, calendar: true, system: true };
+    var pinned = false;
     var hovering = false;
-    var seconds = 222;
-    var RING = 113.1;
-    var TOTAL = 300;
+    var closeTimer = null;
+    var tourTimers = [];
+    var minutes = 5;
+    var remaining = 300;
+    var countdown = null;
 
-    var show = function (index) {
-      current = (index + panes.length) % panes.length;
-      panes.forEach(function (pane, i) { pane.classList.toggle("is-active", i === current); });
-      dots.forEach(function (dot, i) { dot.classList.toggle("is-active", i === current); });
+    var isOpen = function () { return island.dataset.open === "true"; };
+    var setInert = function (value) {
+      panes.inert = value;
+      orbits.forEach(function (orbit) { orbit.inert = value; });
     };
-
-    var tick = function () {
-      seconds = seconds > 1 ? seconds - 1 : TOTAL;
-      count.textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-      ring.style.strokeDashoffset = String(RING * (1 - seconds / TOTAL));
+    var showPane = function (name) {
+      closeMenu();
+      island.dataset.pane = name;
+      if (screenEl) screenEl.classList.toggle("is-tall", isOpen() && !!TALL[name]);
     };
-
-    var startCycle = function (onDone) {
-      stopCycle();
-      if (reduceMotion.matches) return;
-      var steps = 0;
-      cycleTimer = setInterval(function () {
-        steps += 1;
-        if (onDone && steps >= panes.length) { stopCycle(); onDone(); return; }
-        show(current + 1);
-      }, 3200);
-    };
-    var stopCycle = function () { clearInterval(cycleTimer); cycleTimer = null; };
-
-    var open = function () {
+    var open = function (name) {
       clearTimeout(closeTimer);
-      if (island.classList.contains("is-open")) return;
-      island.classList.add("is-open");
-      island.setAttribute("aria-expanded", "true");
-      openedAt = Date.now();
-      if (!tickTimer) tickTimer = setInterval(tick, 1000);
+      island.dataset.open = "true";
+      toggle.setAttribute("aria-expanded", "true");
+      toggleLabel.textContent = "Close the island demo";
+      setInert(false);
+      showPane(name || island.dataset.pane);
     };
     var close = function () {
-      island.classList.remove("is-open");
-      island.setAttribute("aria-expanded", "false");
-      stopCycle();
-      clearInterval(tickTimer);
-      tickTimer = null;
+      stopTour();
+      closeMenu();
+      pinned = false;
+      island.dataset.open = "false";
+      toggle.setAttribute("aria-expanded", "false");
+      toggleLabel.textContent = "Open the island demo";
+      setInert(true);
+      if (screenEl) screenEl.classList.remove("is-tall");
     };
     var closeSoon = function (delay) {
       clearTimeout(closeTimer);
       closeTimer = setTimeout(function () {
-        if (!hovering && document.activeElement !== island) close();
+        if (!hovering && !pinned && !island.contains(document.activeElement)) close();
       }, delay);
     };
+    var stopTour = function () {
+      tourTimers.forEach(clearTimeout);
+      tourTimers = [];
+    };
 
-    ring.style.strokeDashoffset = String(RING * (1 - seconds / TOTAL));
+    // Timer: the ruler shows 1 to 20 minutes, the clock any preset.
+    var paintTimer = function () {
+      var m = Math.floor(remaining / 60);
+      clock.textContent = String(m).padStart(2, "0") + ":" + String(remaining % 60).padStart(2, "0");
+      var shown = Math.min(Math.max(minutes, 1), 20);
+      ticks.forEach(function (tick, i) { tick.classList.toggle("on", i < shown); });
+      mark.style.left = ((shown - 1) / 19 * 100).toFixed(1) + "%";
+    };
+    var setMinutes = function (value) {
+      minutes = value;
+      remaining = value * 60;
+      stopCountdown();
+      paintTimer();
+    };
+    var stopCountdown = function () {
+      clearInterval(countdown);
+      countdown = null;
+      startButton.textContent = "Start";
+    };
+    startButton.addEventListener("click", function () {
+      if (countdown) { stopCountdown(); return; }
+      startButton.textContent = "Pause";
+      countdown = setInterval(function () {
+        remaining = remaining > 0 ? remaining - 1 : minutes * 60;
+        paintTimer();
+      }, 1000);
+    });
 
-    // Say hello on load: open, walk through the three panes, then tuck back in.
-    setTimeout(function () {
+    var openMenu = function () {
+      menu.classList.add("is-open");
+      presetsButton.setAttribute("aria-expanded", "true");
+      var first = menu.querySelector("button");
+      if (first) first.focus();
+    };
+    function closeMenu() {
+      if (!menu.classList.contains("is-open")) return;
+      menu.classList.remove("is-open");
+      presetsButton.setAttribute("aria-expanded", "false");
+    }
+    presetsButton.addEventListener("click", function (event) {
+      event.stopPropagation();
+      if (menu.classList.contains("is-open")) closeMenu(); else openMenu();
+    });
+    menu.querySelectorAll("[data-isl-preset]").forEach(function (item) {
+      item.addEventListener("click", function () {
+        setMinutes(Number(item.dataset.islPreset));
+        closeMenu();
+        presetsButton.focus();
+      });
+    });
+    menu.addEventListener("keydown", function (event) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll("button"));
+      var i = items.indexOf(document.activeElement);
+      if (event.key === "ArrowDown") { event.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (event.key === "ArrowUp") { event.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    });
+
+    island.querySelectorAll("[data-isl-go]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        stopTour();
+        pinned = true;
+        showPane(button.dataset.islGo);
+      });
+    });
+    island.querySelectorAll("[data-isl-tick]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var done = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(done));
+        button.parentElement.classList.toggle("is-done", done);
+      });
+    });
+
+    var pinnedAtDown = false;
+    toggle.addEventListener("click", function (event) {
+      // A pointer click pins it first; a second click on the notch closes it.
+      var wasPinned = event.detail ? pinnedAtDown : pinned;
+      if (isOpen() && wasPinned) { close(); return; }
+      stopTour();
+      pinned = true;
       open();
-      if (reduceMotion.matches) { closeSoon(6000); return; }
-      startCycle(function () { show(0); closeSoon(400); });
-    }, 700);
-
+    });
     island.addEventListener("pointerenter", function (event) {
       if (event.pointerType === "touch") return;
       hovering = true;
-      open();
-      if (!cycleTimer) startCycle();
+      if (!isOpen()) open();
     });
     island.addEventListener("pointerleave", function (event) {
       if (event.pointerType === "touch") return;
       hovering = false;
       closeSoon(700);
     });
-    island.addEventListener("focus", function () { open(); });
-    island.addEventListener("blur", function () { closeSoon(300); });
-    island.addEventListener("click", function () {
-      if (!island.classList.contains("is-open")) {
-        open();
-        startCycle();
-        return;
-      }
-      // A click right after a hover-open shouldn't skip the first pane.
-      if (Date.now() - openedAt < 350) return;
-      show(current + 1);
-      startCycle();
-    });
+    island.addEventListener("pointerdown", function () { pinnedAtDown = pinned && isOpen(); stopTour(); pinned = true; });
     island.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") { close(); }
+      if (event.key !== "Escape") return;
+      if (menu.classList.contains("is-open")) { closeMenu(); presetsButton.focus(); return; }
+      close();
+      toggle.focus();
     });
+    document.addEventListener("pointerdown", function (event) {
+      if (isOpen() && pinned && !island.contains(event.target)) close();
+    });
+
+    setInert(true);
+    paintTimer();
+
+    // Say hello on load: open on the controls, show the timer, then tuck back in.
+    var later = function (fn, ms) { tourTimers.push(setTimeout(fn, ms)); };
+    later(function () {
+      open("controls");
+      if (reduceMotion.matches) { later(function () { closeSoon(0); }, 6000); return; }
+      later(function () { showPane("timer"); }, 2600);
+      later(function () { showPane("controls"); closeSoon(0); }, 5400);
+    }, 700);
   }
 
   /* ---------- Gentle parallax in the hero ---------- */
